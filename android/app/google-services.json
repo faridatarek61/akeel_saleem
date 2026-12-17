@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "136821746495",
+    "project_id": "akel-saleem-81f01",
+    "storage_bucket": "akel-saleem-81f01.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:136821746495:android:f45133a7f01fbc0334018a",
+        "android_client_info": {
+          "package_name": "com.example.akel_saleem"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwnvkYMN-ECoXr5kvsDYF2CiPn7qek7so"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

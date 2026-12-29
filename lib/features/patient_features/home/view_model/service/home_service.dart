@@ -32,12 +32,14 @@ class HomeApiService implements HomeService {
               .toList(),
         );
       });
+
+  @override
   Future<Either<Failure, ApiResponse<List<BookingModel>>>> getAppointments() =>
       handleFailure(() async {
         final res = await dioClient.getData(url: ConstantApi.appointments);
         return ApiResponse<List<BookingModel>>.fromJson(
           res.data,
-              (json) => (json as List)
+          (json) => (json as List)
               .map((e) => BookingModel.fromJson(e as Map<String, dynamic>))
               .toList(),
         );

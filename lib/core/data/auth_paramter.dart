@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 
+import 'package:dio/dio.dart';
+
 class AuthParameter {
   final String? code;
   final String? username;
@@ -13,6 +15,20 @@ class AuthParameter {
   final String? gender;
   final String? phone;
 
+  final String? yearsOfExperience;
+  final String? licenseNumber;
+  final String? specialization;
+  final String? clinic;
+  final String? consultationPrice;
+  final bool? acceptedTerms;
+
+  final String? licenseFilePath;
+  final String? identityFilePath;
+  final String? certificatesFilePath;
+
+  final String? bio;
+  final String? imagePath;
+
   const AuthParameter._({
     this.code,
     this.username,
@@ -25,6 +41,17 @@ class AuthParameter {
     this.confirmPassword,
     this.gender,
     this.phone,
+    this.yearsOfExperience,
+    this.licenseNumber,
+    this.specialization,
+    this.clinic,
+    this.consultationPrice,
+    this.acceptedTerms,
+    this.licenseFilePath,
+    this.identityFilePath,
+    this.certificatesFilePath,
+    this.bio,
+    this.imagePath,
   });
 
   Map<String, dynamic> toMap() => {
@@ -39,9 +66,86 @@ class AuthParameter {
     if (code != null) 'code': code,
     if (gender != null) 'gender': gender,
     if (phone != null) 'phone': phone,
+    if (yearsOfExperience != null) 'years_of_experience': yearsOfExperience,
+    if (licenseNumber != null) 'license_number': licenseNumber,
+    if (specialization != null) 'specialization': specialization,
+    if (clinic != null) 'clinic': clinic,
+    if (consultationPrice != null) 'consultation_price': consultationPrice,
+    if (acceptedTerms != null) 'accepted_terms': acceptedTerms! ? 1 : 0,
   };
 
   FormData toFormData() => FormData.fromMap(toMap());
+
+  Future<FormData> toDoctorFormData() async => FormData.fromMap({
+    ...toMap(),
+    if (licenseFilePath != null)
+      'medical_license': await MultipartFile.fromFile(licenseFilePath!),
+    if (identityFilePath != null)
+      'identity': await MultipartFile.fromFile(identityFilePath!),
+    if (certificatesFilePath != null)
+      'certificates': await MultipartFile.fromFile(certificatesFilePath!),
+  });
+
+  Future<FormData> toDoctorProfileFormData() async => FormData.fromMap({
+    if (name != null) 'full_name': name,
+    if (specialization != null) 'specialization': specialization,
+    if (clinic != null) 'workplace': clinic,
+    if (consultationPrice != null) 'session_price': consultationPrice,
+    if (yearsOfExperience != null) 'years_of_experience': yearsOfExperience,
+    if (licenseNumber != null) 'license_number': licenseNumber,
+    if (bio != null) 'bio': bio,
+    if (imagePath != null) 'image': await MultipartFile.fromFile(imagePath!),
+  });
+
+  AuthParameter copyWith({
+    String? code,
+    String? username,
+    String? password,
+    String? fcmId,
+    String? name,
+    String? email,
+    String? currentPassword,
+    String? newPassword,
+    String? confirmPassword,
+    String? gender,
+    String? phone,
+    String? yearsOfExperience,
+    String? licenseNumber,
+    String? specialization,
+    String? clinic,
+    String? consultationPrice,
+    bool? acceptedTerms,
+    String? licenseFilePath,
+    String? identityFilePath,
+    String? certificatesFilePath,
+    String? bio,
+    String? imagePath,
+  }) {
+    return AuthParameter._(
+      code: code ?? this.code,
+      username: username ?? this.username,
+      password: password ?? this.password,
+      fcmId: fcmId ?? this.fcmId,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      currentPassword: currentPassword ?? this.currentPassword,
+      newPassword: newPassword ?? this.newPassword,
+      confirmPassword: confirmPassword ?? this.confirmPassword,
+      gender: gender ?? this.gender,
+      phone: phone ?? this.phone,
+      yearsOfExperience: yearsOfExperience ?? this.yearsOfExperience,
+      licenseNumber: licenseNumber ?? this.licenseNumber,
+      specialization: specialization ?? this.specialization,
+      clinic: clinic ?? this.clinic,
+      consultationPrice: consultationPrice ?? this.consultationPrice,
+      acceptedTerms: acceptedTerms ?? this.acceptedTerms,
+      licenseFilePath: licenseFilePath ?? this.licenseFilePath,
+      identityFilePath: identityFilePath ?? this.identityFilePath,
+      certificatesFilePath: certificatesFilePath ?? this.certificatesFilePath,
+      bio: bio ?? this.bio,
+      imagePath: imagePath ?? this.imagePath,
+    );
+  }
 
   const AuthParameter.login({
     required String email,
@@ -72,7 +176,7 @@ class AuthParameter {
     required String newPassword,
     required String name,
     required String gender,
-    required String  phone,
+    required String phone,
   }) : this._(
     email: email,
     name: name,
@@ -82,14 +186,44 @@ class AuthParameter {
   );
 
   const AuthParameter.editProfile({
-     String? email,
-     String? newPassword,
- String? name,
-     String ?phone,
+    String? email,
+    String? newPassword,
+    String? name,
+    String? phone,
   }) : this._(
     email: email,
     name: name,
     newPassword: newPassword,
     phone: phone,
   );
+
+  const AuthParameter.editDoctorProfile({
+    required String name,
+    required String specialization,
+    required String clinic,
+    required String consultationPrice,
+    required String yearsOfExperience,
+    required String licenseNumber,
+    String? bio,
+    String? imagePath,
+  }) : this._(
+    name: name,
+    specialization: specialization,
+    clinic: clinic,
+    consultationPrice: consultationPrice,
+    yearsOfExperience: yearsOfExperience,
+    licenseNumber: licenseNumber,
+    bio: bio,
+    imagePath: imagePath,
+  );
+
+  const AuthParameter.empty() : this._();
+
+  const AuthParameter.verifyEmail({
+    required String email,
+    required String code,
+  }) : this._(email: email, code: code);
+
+  const AuthParameter.resendCode({required String email})
+      : this._(email: email);
 }

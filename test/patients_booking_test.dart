@@ -79,6 +79,12 @@ class _FakePatientsBookingService implements PatientsBookingService {
     callCount++;
     return nextResult;
   }
+
+  @override
+  Future<Either<Failure, ApiResponse<BookingModel>>> updateConsultationStatus({required int bookingId, required int patientId, required int doctorId, required bool isStart}) {
+    // TODO: implement updateConsultationStatus
+    throw UnimplementedError();
+  }
 }
 
 void main() {

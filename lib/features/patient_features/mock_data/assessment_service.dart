@@ -9,11 +9,29 @@ import 'package:akel_saleem/features/patient_features/assesments/model/past_resu
 import 'package:akel_saleem/features/patient_features/assesments/view_model/service/assessment_service.dart';
 import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
-import 'assessment_service.dart';
 
-@Injectable(as: AssessmentService, env: [AppDataEnv.mock])
+@LazySingleton(as: AssessmentService, env: [AppDataEnv.mock])
 class AssessmentMockService implements AssessmentService {
   static const _delay = Duration(milliseconds: 800);
+
+  final List<PastResult> _results = [
+    const PastResult(
+      id: 40,
+      testId: 1,
+      title: 'مقياس القلق العام (GAD-7)',
+      score: 8,
+      maxScore: 21,
+      date: '2026-08-15',
+    ),
+    const PastResult(
+      id: 39,
+      testId: 2,
+      title: 'مقياس الاكتئاب (PHQ-9)',
+      score: 5,
+      maxScore: 27,
+      date: '2026-08-15',
+    ),
+  ];
 
   static const _questions = [
     'الشعور بالتوتر أو القلق أو الانفعال',
@@ -38,24 +56,7 @@ class AssessmentMockService implements AssessmentService {
     return Right(ApiResponse(
       status: 'Success',
       message: '',
-      data: const [
-        PastResult(
-          id: 40,
-          testId: 1,
-          title: 'مقياس القلق العام (GAD-7)',
-          score: 8,
-          maxScore: 21,
-          date: '2026-08-15',
-        ),
-        PastResult(
-          id: 39,
-          testId: 2,
-          title: 'مقياس الاكتئاب (PHQ-9)',
-          score: 5,
-          maxScore: 27,
-          date: '2026-08-15',
-        ),
-      ],
+      data: List.unmodifiable(_results),
     ));
   }
 
@@ -75,7 +76,6 @@ class AssessmentMockService implements AssessmentService {
           return AssessmentQuestion(
             id: qId,
             text: 'خلال الأسبوعين الماضيين، كم مرة شعرت بـ: ${_questions[i]}',
-            // id الاختيار = رقم السؤال * 10 + ترتيب الاختيار (1..4)
             options: List.generate(
               _optionTexts.length,
                   (k) => AssessmentOption(id: qId * 10 + k + 1, text: _optionTexts[k]),
@@ -93,7 +93,6 @@ class AssessmentMockService implements AssessmentService {
       ) async {
     await Future.delayed(_delay);
 
-    // الدرجة = ترتيب الاختيار - 1 (من 0 لـ 3)
     final score = answers.values.fold<int>(0, (sum, optionId) => sum + (optionId % 10 - 1));
 
     final String level;
@@ -112,6 +111,21 @@ class AssessmentMockService implements AssessmentService {
       level = 'severe';
       message = 'مستوى القلق لديك مرتفع، ننصح بحجز جلسة مع متخصص في أقرب وقت.';
     }
+
+    final now = DateTime.now();
+    final dateStr =
+        '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
+    _results.insert(
+      0,
+      PastResult(
+        id: _results.isEmpty ? 1 : _results.first.id + 1,
+        testId: 1,
+        title: 'مقياس القلق العام (GAD-7)',
+        score: score,
+        maxScore: 21,
+        date: dateStr,
+      ),
+    );
 
     return Right(ApiResponse(
       status: 'Success',

@@ -77,7 +77,6 @@ class InfoPageScaffold extends StatelessWidget {
   }
 }
 
-/// كارت أبيض بحافة بلون التطبيق من جهة البداية (يمين في العربي).
 class AccentCard extends StatelessWidget {
   final Widget child;
   final EdgeInsetsGeometry padding;
@@ -108,11 +107,8 @@ class AccentCard extends StatelessWidget {
   }
 }
 
-/// كارت نص بسيط (زي كروت الوصف في تواصل معنا وعن التطبيق).
 
 
-/// عنوان "Social Media" + صف الأيقونات.
-/// الأيقونات هنا Placeholders، مرّري SocialItem بأيقونات SVG/PNG بتاعتك.
 class SocialMediaSection extends StatelessWidget {
   final List<SocialItem>? items;
 

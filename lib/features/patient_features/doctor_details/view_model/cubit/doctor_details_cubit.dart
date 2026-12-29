@@ -43,7 +43,6 @@ class DoctorDetailsCubit extends Cubit<DoctorDetailsState> {
           return;
         }
 
-        // في التعديل: اليوم والموعد والنوع يتحددوا من القيم القديمة
         final start = args.currentSlot?.startDateTime;
 
         emit(state.copyWith(

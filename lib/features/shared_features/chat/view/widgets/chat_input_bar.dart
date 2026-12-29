@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ChatInputBar extends StatefulWidget {
@@ -36,8 +37,11 @@ class _ChatInputBarState extends State<ChatInputBar> {
       margin: const EdgeInsets.only(left: 16, right: 16, bottom: 20, top: 8),
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
       decoration: BoxDecoration(
-        color: ColorManager.whiteFF.withValues(alpha: 0.92),
+        color: ColorManager.whiteFF.withValues(alpha: 0.55),
         borderRadius: BorderRadius.circular(35),
+        border: Border.all(
+          color: ColorManager.whiteFF.withValues(alpha: 0.8),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.06),
@@ -48,13 +52,13 @@ class _ChatInputBarState extends State<ChatInputBar> {
       ),
       child: Row(
         children: [
-          // Send Button on the left in RTL
+
           InkWell(
             onTap: widget.isSending ? null : _handleSend,
             borderRadius: BorderRadius.circular(25),
             child: Container(
-              width: 46,
-              height: 46,
+              width: 45,
+              height: 45,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: ColorManager.primary,
@@ -68,52 +72,56 @@ class _ChatInputBarState extends State<ChatInputBar> {
               ),
               child: widget.isSending
                   ? const Center(
-                      child: SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            ColorManager.whiteFF,
-                          ),
-                        ),
-                      ),
-                    )
-                  : Center(
-                      child: Transform.rotate(
-                        angle: -math.pi / 4,
-                        child: const Icon(
-                          Icons.send_rounded,
-                          color: ColorManager.whiteFF,
-                          size: 20,
-                        ),
-                      ),
+                child: SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2,
+                    valueColor: AlwaysStoppedAnimation<Color>(
+                      ColorManager.whiteFF,
                     ),
+                  ),
+                ),
+              )
+                  : Center(
+                child: Transform.rotate(
+                  angle: math.pi / 1.4,
+                  child: const Icon(
+                    Icons.send_rounded,
+                    color: ColorManager.whiteFF,
+                    size:26,
+                  ),
+                ),
+              ),
             ),
           ),
-          const SizedBox(width: 10),
-          // Text Input field
+          const SizedBox(width: 8),
           Expanded(
-            child: TextField(
-              controller: _controller,
-              textInputAction: TextInputAction.send,
-              onSubmitted: (_) => _handleSend(),
-              style: const TextStyle(
-                fontFamily: 'Ping AR + LT',
-                fontSize: 14,
-                color: ColorManager.black1A,
+            child: Container(
+              decoration: BoxDecoration(
+                color: ColorManager.whiteFF,
+                borderRadius: BorderRadius.circular(28),
               ),
-              decoration: const InputDecoration(
-                hintText: 'اكتب رسالة...',
-                hintStyle: TextStyle(
-                  fontFamily: 'Ping AR + LT',
+              child: TextField(
+                controller: _controller,
+                textInputAction: TextInputAction.send,
+                onSubmitted: (_) => _handleSend(),
+                style: const TextStyle(
                   fontSize: 14,
-                  color: ColorManager.grayB3,
+                  color: ColorManager.black1A,
                 ),
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
+                decoration: InputDecoration(
+                  hintText: context.tr('writeMessageHint'),
+                  hintStyle: const TextStyle(
+
+                    fontSize: 14,
+                    color: ColorManager.grayB3,
+                  ),
+                  border: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                 ),
               ),
             ),
@@ -123,3 +131,5 @@ class _ChatInputBarState extends State<ChatInputBar> {
     );
   }
 }
+
+

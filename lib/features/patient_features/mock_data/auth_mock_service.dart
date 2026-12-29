@@ -10,7 +10,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
 
-/// Mock implementation of [AuthService] for testing login and auth flows without an API.
 @Injectable(as: AuthService, env: [AppDataEnv.mock])
 class AuthMockService implements AuthService {
   final PatientMockDataSource _data;
@@ -164,6 +163,19 @@ class AuthMockService implements AuthService {
         status: 'Success',
         message: 'saveChanges'.tr(),
         data: updated,
+      ),
+    );
+  }
+
+  @override
+  Future<Either<Failure, ApiResponse<dynamic>>> deleteAccount() async {
+    await Future.delayed(const Duration(milliseconds: 350));
+
+    return Right(
+      ApiResponse<dynamic>(
+        status: 'Success',
+        message: 'Mock logout success',
+        data: true,
       ),
     );
   }

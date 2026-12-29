@@ -11,6 +11,7 @@ import 'package:akel_saleem/utils/custom_widgets/glass_container.dart';
 import 'package:akel_saleem/utils/image_assets_manager.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,11 +32,11 @@ class HomeScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'أهلا بك أحمد!',
+              context.tr('welcomeAhmed'),
               style: AppTextStyles.font14W800whiteFF(fontSize: 18),
             ),
             Text(
-              'كيف تشعر اليوم؟ نحن هنا لدعمك.',
+              context.tr('howDoYouFeelToday'),
               style: AppTextStyles.font14W800whiteFF(
                 fontWeight: FontWeight.w500,
               ),
@@ -69,10 +70,11 @@ class HomeScreen extends StatelessWidget {
                 const UpcomingAppointmentCard(),
                 const SizedBox(height: 20),
                 SectionTitleCustom(
-                  title: 'أفضل الأطباء',
+                  title: context.tr('topDoctors'),
                   onAction: () =>
                       MainNavigationScreen.maybeOf(context)?.goTo(1),
-                ),                const SizedBox(height: 10),
+                ),
+                const SizedBox(height: 10),
                 TopDoctorsSection(),
               ],
             ),

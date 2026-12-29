@@ -1,15 +1,7 @@
-// lib/utils/auto_scaler.dart
-//
-// Usage — wrap your app once:
-//   void main() => runApp(AutoScaler(child: MyApp()));
-//
-// That's it. No .sp() needed anywhere.
-// Text, icons, and spacing scale automatically via MediaQuery + Theme override.
 
 import 'package:flutter/material.dart';
 
 class AutoScalerConfig {
-  /// Screen size your UI was designed for
   final double designWidth;
   final double designHeight;
 
@@ -43,16 +35,11 @@ class AutoScaler extends StatelessWidget {
       builder: (ctx, constraints) {
         final scale = _scale(constraints.maxWidth);
 
-        // ── 1. Override MediaQuery ──────────────────────────────────────
-        // textScaler → scales ALL Text widgets automatically (no .sp needed)
         final mq = MediaQuery.of(ctx);
         final newMq = mq.copyWith(
           textScaler: TextScaler.linear(scale),
         );
 
-        // ── 2. Override Theme ───────────────────────────────────────────
-        // iconTheme  → scales ALL Icon widgets automatically
-        // textTheme  → scales theme-based text styles (AppBar, Buttons…)
         final base = Theme.of(ctx);
         final newTheme = base.copyWith(
           iconTheme: base.iconTheme.copyWith(
@@ -85,12 +72,7 @@ class AutoScaler extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Opt-out — restore original MediaQuery + Theme
-// ─────────────────────────────────────────────
 
-/// Use this to disable scaling for a specific subtree.
-/// Example: NoScale(child: MyDialog())
 class NoScale extends StatelessWidget {
   final Widget child;
   const NoScale({super.key, required this.child});
@@ -102,13 +84,11 @@ class NoScale extends StatelessWidget {
 
     final scale = scope.scale;
 
-    // Undo textScaler
     final mq = MediaQuery.of(context);
     final restoredMq = mq.copyWith(
       textScaler: TextScaler.linear(mq.textScaler.scale(1) / scale),
     );
 
-    // Undo icon + text scaling from theme
     final theme = Theme.of(context);
     final restoredTheme = theme.copyWith(
       iconTheme: theme.iconTheme.copyWith(
@@ -131,9 +111,6 @@ class NoScale extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────
-// Internal scope
-// ─────────────────────────────────────────────
 
 class _AutoScalerScope extends InheritedWidget {
   final double scale;
@@ -150,11 +127,7 @@ class _AutoScalerScope extends InheritedWidget {
   bool updateShouldNotify(_AutoScalerScope old) => old.scale != scale;
 }
 
-// ─────────────────────────────────────────────
-// Public — read scale manually if ever needed
-// ─────────────────────────────────────────────
 
-/// AutoScalerScope.of(context) → current scale factor
 class AutoScalerScope {
   AutoScalerScope._();
   static double of(BuildContext context) =>

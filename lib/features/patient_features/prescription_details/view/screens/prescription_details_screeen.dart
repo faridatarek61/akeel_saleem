@@ -4,6 +4,7 @@ import 'package:akel_saleem/features/patient_features/prescription_details/view/
 import 'package:akel_saleem/features/patient_features/prescription_details/view_model/cubit/prescription_details_cubit.dart';
 import 'package:akel_saleem/features/patient_features/prescription_details/view_model/cubit/prescription_details_states.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_back_ground.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -25,13 +26,13 @@ class PrescriptionDetailsScreen extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('حدث خطأ أثناء تحميل تفاصيل الوصفة'),
+                Text(context.tr('errorLoadingPrescription')),
                 const SizedBox(height: 12),
                 ElevatedButton(
                   onPressed: () => context
                       .read<PrescriptionDetailsCubit>()
                       .getPrescriptionDetails(prescriptionId),
-                  child: const Text('إعادة المحاولة'),
+                  child: Text(context.tr('retry')),
                 ),
               ],
             ),

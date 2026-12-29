@@ -57,20 +57,24 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: navigatorKey,
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(fontFamily: 'Ping AR + LT'),
-      title: 'عقل سليم',
-      locale: context.locale,
-      supportedLocales: context.supportedLocales,
-      localizationsDelegates: context.localizationDelegates,
-      onGenerateRoute: manageRoutes,
-      initialRoute: AppRoutes.bottomNavDoctorScreen
-      ,
+    return GestureDetector(
+      onTap: (){    FocusScope.of(context).unfocus();
+      },
+      child: MaterialApp(
+        navigatorKey: navigatorKey,
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(fontFamily: 'Ping AR + LT'),
+        title: 'appTitle'.tr(),
+        locale: context.locale,
+        supportedLocales: context.supportedLocales,
+        localizationsDelegates: context.localizationDelegates,
+        onGenerateRoute: manageRoutes,
+        initialRoute: AppRoutes.bottomNavDoctorScreen
+        ,
 
 
 
+      ),
     );
   }
 }

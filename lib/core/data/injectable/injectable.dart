@@ -9,12 +9,10 @@ import '../../../utils/constants/constant_api.dart';
 
 final getIt = GetIt.instance;
 
-/// Switch between [mock] and [api] here to toggle patient features data source.
 abstract final class AppDataEnv {
   static const String mock = 'mock';
   static const String api = 'api';
 
-  // غيّر دي من mock إلى api للرجوع للربط مع الـ API الحقيقي
   static const String current = mock;
 }
 

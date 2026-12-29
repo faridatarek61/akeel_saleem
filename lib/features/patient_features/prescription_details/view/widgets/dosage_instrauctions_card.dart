@@ -4,6 +4,7 @@ import 'package:akel_saleem/utils/custom_widgets/white_section_card.dart';
 import 'package:akel_saleem/utils/image_assets_manager.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class DosageInstrauctionsCard extends StatelessWidget {
@@ -32,8 +33,7 @@ class DosageInstrauctionsCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "تعليمات الجرعة"
-                    ,
+                    context.tr('dosageInstructions'),
                     style: AppTextStyles.font16W700black1A(),
                   ),
                 ],
@@ -46,7 +46,7 @@ class DosageInstrauctionsCard extends StatelessWidget {
         Row(
           children: [
             Text(
-              "الجرعة",
+              context.tr('dosageLabel'),
               style: AppTextStyles.font16W500gray66(fontWeight: FontWeight.w600),
             ),
             Spacer(),
@@ -57,7 +57,7 @@ class DosageInstrauctionsCard extends StatelessWidget {
         Row(
           children: [
             Text(
-              "التكرار",
+              context.tr('frequencyLabel'),
               style: AppTextStyles.font16W500gray66(fontWeight: FontWeight.w600),
             ),
             Spacer(),
@@ -68,7 +68,7 @@ class DosageInstrauctionsCard extends StatelessWidget {
         Row(
           children: [
             Text(
-              "المدة",
+              context.tr('durationLabel'),
               style: AppTextStyles.font16W500gray66(fontWeight: FontWeight.w600),
             ),
             Spacer(),
@@ -79,7 +79,7 @@ class DosageInstrauctionsCard extends StatelessWidget {
         Row(
           children: [
             Text(
-              "وقت التناول",
+              context.tr('intakeTimeLabel'),
               style: AppTextStyles.font16W500gray66(fontWeight: FontWeight.w600),
             ),
             Spacer(),

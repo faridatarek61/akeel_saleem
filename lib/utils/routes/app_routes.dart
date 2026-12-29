@@ -6,7 +6,6 @@ class AppRoutes {
   static const String ChangePasswordScreen = "ChangePassword";
   static const String SendCodeScreen = "SendCode";
   static const String ChatScreen = "ChatScreen";
-  static const String ChatUsersScreen = "ChatUsersScreen";
   static const String CreateAccountScreen="CreateAccount";
   static const String HomeScreen="Home";
   static const String DoctorDetailsScreen="DoctorDetails";
@@ -21,5 +20,6 @@ class AppRoutes {
   static const String PrescriptionDetailscreen="PrescriptionDetails";
   static const String PatientsBookingScreen="PatientsBooking";
   static const String HomeDoctorScreen="HomeDoctor";
+  static const String DoctorRegisterScreen="DoctorRegister";
 
 }

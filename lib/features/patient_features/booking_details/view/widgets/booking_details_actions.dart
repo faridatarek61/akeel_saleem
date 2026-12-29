@@ -26,14 +26,18 @@ class BookingDetailsActions extends StatelessWidget {
         children: [
           Expanded(
             child: CustomButton(
-              color: ColorManager.whiteFF,
+              color: enabled ? ColorManager.whiteFF : Colors.grey.withOpacity(0.5),
 
               onPressed: enabled && !isDeleting ? onEdit : null,
               child: Center(
                 child: Row(children: [
-                  Icon( Icons.edit_outlined,size: 16,color: ColorManager.primary),
+                  Icon( Icons.edit_outlined,size: 16,color: enabled ? ColorManager.primary : ColorManager.whiteFF),
                   const SizedBox(width: 12),
-                  Text(context.tr('editBooking'),style: AppTextStyles.font14W800whiteFF(fontSize: 16,color: ColorManager.primary),)
+                  Text(context.tr('editBooking')
+                    ,style: AppTextStyles.font14W800whiteFF(fontSize: 16,color: enabled ? ColorManager.primary : ColorManager.whiteFF,
+
+                  ),                        overflow: TextOverflow.ellipsis,
+                  )
                 ],),
               ),
             ),
@@ -41,15 +45,27 @@ class BookingDetailsActions extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: CustomButton(
-              color: ColorManager.red,
-
+              color: enabled ? ColorManager.red : Colors.grey.withOpacity(0.5),
               onPressed: enabled ? onDelete : null,
               child: Center(
-                child: Row(children: [
-                  Icon( Icons.delete_outline,color: ColorManager.whiteFF,size: 20,),
-                  const SizedBox(width: 12),
-                  Text( context.tr('deleteBooking'),style: AppTextStyles.font14W800whiteFF(fontSize: 16),overflow:TextOverflow.ellipsis ,)
-                ],),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.delete_outline,
+                      color: ColorManager.whiteFF,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 12),
+                    Flexible(
+                      child: Text(
+                        context.tr('deleteBooking'),
+                        style: AppTextStyles.font14W800whiteFF(fontSize: 16),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

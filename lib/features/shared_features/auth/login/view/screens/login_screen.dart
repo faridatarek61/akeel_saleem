@@ -2,6 +2,7 @@ import 'package:akel_saleem/core/data/injectable/injectable.dart';
 import 'package:akel_saleem/core/hanell_error/faileur.dart';
 import 'package:akel_saleem/core/hanell_error/failure_view.dart';
 import 'package:akel_saleem/core/hive_storage/hive_token.dart';
+import 'package:akel_saleem/features/shared_features/auth/login/view/widgets/account_type_bottom_sheet.dart';
 import 'package:akel_saleem/features/shared_features/auth/login/view/widgets/part_one_login.dart';
 import 'package:akel_saleem/features/shared_features/auth/login/view/widgets/part_two_login.dart';
 import 'package:akel_saleem/features/shared_features/auth/login/view_model/cubit/login_cubit.dart';
@@ -105,10 +106,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       Text(context.tr("no_account")),
                       const SizedBox(width: 6),
                       GestureDetector(
-                        onTap: () => Navigator.pushNamed(
-                          context,
-                          AppRoutes.CreateAccountScreen,
-                        ),
+                        onTap: () =>showAccountTypeBottomSheet(context),
                         child: Text(
                           context.tr("create_account"),
                           style: AppTextStyles.font16W700black1A(

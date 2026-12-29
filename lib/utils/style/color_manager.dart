@@ -14,6 +14,7 @@ class ColorManager {
   static const Color borderColor =Color(0xffFFAFD6);
   static const Color binkF8 =Color(0xffFFEFF8);
   static const Color red =Color(0xffF54E3F);
+  static const Color green = Color(0xff159A6C);
 
 
 }

@@ -72,7 +72,6 @@ class AppointmentPicker extends StatelessWidget {
   }
 }
 
-// ───────────── الأيام (دواير) ─────────────
 
 class _DaysRow extends StatelessWidget {
   final List<AppointmentModel> slots;
@@ -87,7 +86,6 @@ class _DaysRow extends StatelessWidget {
       _daysCount,
       (i) => DateTime(now.year, now.month, now.day + i),
     );
-    // الأيام اللي فيها موعد واحد متاح على الأقل
     final available = slots
         .where((s) => !s.isBooked)
         .map((s) => s.date)
@@ -161,7 +159,6 @@ class _DayCircle extends StatelessWidget {
   }
 }
 
-// ───────────── المواعيد (شبكة) ─────────────
 
 class _SlotsGrid extends StatelessWidget {
   final DoctorDetailsState state;

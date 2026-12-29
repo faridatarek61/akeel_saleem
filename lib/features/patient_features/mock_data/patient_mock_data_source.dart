@@ -1,9 +1,11 @@
 import 'package:akel_saleem/core/data/injectable/injectable.dart';
 import 'package:akel_saleem/features/doctor_features/home_doctor/model/doctor_home_model.dart';
+import 'package:akel_saleem/features/doctor_features/patient_details/model/patient_details_model.dart';
 import 'package:akel_saleem/features/patient_features/booking/model/booking_model.dart';
 import 'package:akel_saleem/features/patient_features/doctor_details/model/date_model.dart';
 import 'package:akel_saleem/features/patient_features/home/model/doctor_model.dart';
 import 'package:akel_saleem/features/patient_features/medical_prescriptions/model/medical_prescription_model.dart';
+import 'package:akel_saleem/features/patient_features/mock_data/mock_doctor_profile_store.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/model/appointment_model.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/model/booking_type.dart';
 import 'package:akel_saleem/features/shared_features/auth/login/model/login_data.dart';
@@ -11,7 +13,6 @@ import 'package:akel_saleem/features/shared_features/auth/shared_model/user_mode
 import 'package:akel_saleem/utils/constants/enum_appointment_status.dart';
 import 'package:flutter_mock_data/flutter_mock_data.dart';
 import 'package:injectable/injectable.dart';
-/// Generates and caches realistic mock data for patient features via [MockData].
 @LazySingleton(env: [AppDataEnv.mock])
 class PatientMockDataSource {
   static const List<String> _specialties = [
@@ -30,23 +31,77 @@ class PatientMockDataSource {
     ('17:00', '17:30'),
   ];
 
-  static const List<String> _patientNames = [
-    'محمد أحمد',
-    'سارة علي',
-    'يوسف خالد',
-    'نورة عبدالله',
-    'عمر حسن',
-    'ليلى إبراهيم',
+  static const List<(String, String, int, String, String, String, String)>
+      _patientSeeds = [
+    (
+      'محمد أحمد',
+      'ذكر',
+      34,
+      '+966 50 123 4567',
+      'الرياض',
+      'قلق وتوتر مستمر',
+      'يعاني المريض من توتر مزمن وصعوبة في التركيز، تم البدء بخطة علاج معرفي سلوكي.',
+    ),
+    (
+      'سارة علي',
+      'أنثى',
+      29,
+      '+966 55 234 5678',
+      'جدة',
+      'صعوبة في النوم وأرق',
+      'أرق متكرر منذ شهرين مع تحسن تدريجي بعد تنظيم عادات النوم.',
+    ),
+    (
+      'يوسف خالد',
+      'ذكر',
+      41,
+      '+966 54 345 6789',
+      'الدمام',
+      'متابعة جلسات العلاج السلوكي',
+      'التزام ممتاز بالجلسات الأسبوعية وتحسن ملحوظ في إدارة ضغوط العمل.',
+    ),
+    (
+      'نورة عبدالله',
+      'أنثى',
+      58,
+      '+966 56 310 4477',
+      'الرياض',
+      'متابعة الغدة الدرقية والقلق',
+      'متابعة منتظمة لقصور الغدة الدرقية وتأثيره على المزاج العام.',
+    ),
+    (
+      'عمر حسن',
+      'ذكر',
+      26,
+      '+966 53 456 7890',
+      'مكة',
+      'نوبات هلع متكررة',
+      'انخفاض عدد نوبات الهلع خلال الأسبوعين الماضيين مع تمارين التنفس.',
+    ),
+    (
+      'ليلى إبراهيم',
+      'أنثى',
+      37,
+      '+966 59 567 8901',
+      'المدينة المنورة',
+      'استشارة أسرية ونفسية',
+      'جلسات إرشاد أسري لتحسين التواصل والتوازن النفسي.',
+    ),
+    (
+      'فاطمة سعيد',
+      'أنثى',
+      32,
+      '+966 58 678 9012',
+      'أبها',
+      'إرهاق نفسي وضغط عمل',
+      'متابعة دورية للتعامل مع الاحتراق الوظيفي واستعادة النشاط.',
+    ),
   ];
 
   late final List<DoctorModel> _doctors = _buildDoctors();
+  late final List<PatientDetailsModel> _patients = _buildPatients();
   late final List<BookingModel> _appointments = _buildAppointments();
   late final List<PrescriptionModel> _prescriptions = _buildPrescriptions();
-  late final List<String> _patientImages = List.generate(
-    _patientNames.length,
-    (_) => MockData.image(category: 'people'),
-  );
-  late final String _doctorHomeImage = MockData.image(category: 'people');
   late UserModel _currentUser = _buildDefaultUser();
   late final Map<String, UserModel> _usersByEmail = {
     _currentUser.email.toLowerCase(): _currentUser,
@@ -57,14 +112,7 @@ class PatientMockDataSource {
   List<PrescriptionModel> get prescriptions => _prescriptions;
   UserModel get currentUser => _currentUser;
 
-  List<BookingModel> get doctorAppointments => List.generate(
-        _appointments.length,
-        (i) => _appointments[i].copyWith(
-          patientId: 500 + i,
-          patientName: _patientNames[i % _patientNames.length],
-          patientImage: _patientImages[i % _patientImages.length],
-        ),
-      );
+  List<BookingModel> get doctorAppointments => List.unmodifiable(_appointments);
 
   DoctorHomeModel buildDoctorHomeData() {
     final now = DateTime.now();
@@ -116,11 +164,13 @@ class PatientMockDataSource {
         return y.compareTo(x);
       });
 
+    final doctorProfile = MockDoctorProfileStore.profile;
+
     return DoctorHomeModel(
-      doctorId: 1,
-      doctorName: 'د. أحمد سالم',
-      doctorImage: _doctorHomeImage,
-      specialty: _specialties.first,
+      doctorId: doctorProfile.id,
+      doctorName: doctorProfile.fullName,
+      doctorImage: doctorProfile.imageUrl,
+      specialty: doctorProfile.specialization,
       newRequestsCount: newRequestsCount,
       todayAppointmentsCount: todayCount,
       totalPatientsCount: totalPatients,
@@ -132,7 +182,6 @@ class PatientMockDataSource {
     );
   }
 
-  // ─────────────────────────── المستخدم والبروفايل ───────────────────────────
 
   UserModel _buildDefaultUser() {
     MockData.setLocale(MockLocale.ar);
@@ -290,6 +339,13 @@ class PatientMockDataSource {
   }
 
 
+  PatientDetailsModel? findPatientDetailsById(int id) {
+    for (final patient in _patients) {
+      if (patient.id == id) return patient;
+    }
+    return null;
+  }
+
   PrescriptionModel? findPrescriptionById(int id) {
     for (final prescription in _prescriptions) {
       if (prescription.id == id) return prescription;
@@ -306,7 +362,19 @@ class PatientMockDataSource {
   }
 
   void addBooking(BookingModel booking) {
-    _appointments.add(booking);
+    final resolved = booking.patientId == 0
+        ? booking.copyWith(
+            patientId: 500,
+            patientName: _currentUser.fullName,
+            patientImage: _currentUser.imageUrl ?? '',
+          )
+        : booking;
+    _appointments.add(resolved);
+
+    final bookedSlotId = resolved.firstSlot?.id;
+    if (bookedSlotId != null) {
+      _setDoctorSlotBooked(resolved.doctorId, bookedSlotId, true);
+    }
   }
 
   bool cancelBooking(int id) {
@@ -314,20 +382,48 @@ class PatientMockDataSource {
     if (index == -1) return false;
 
     final oldBooking = _appointments[index];
-    _appointments[index] = BookingModel(
-      id: oldBooking.id,
-      doctorId: oldBooking.doctorId,
-      doctorName: oldBooking.doctorName,
-      doctorImage: oldBooking.doctorImage,
-      specialty: oldBooking.specialty,
-      clinicLocation: oldBooking.clinicLocation,
-      sessionPrice: oldBooking.sessionPrice,
-      bookingType: oldBooking.bookingType,
-      paymentMethod: oldBooking.paymentMethod,
+    _appointments[index] = oldBooking.copyWith(
       status: AppointmentStatus.cancelled,
-      slots: oldBooking.slots,
     );
+
+    final bookedSlotId = oldBooking.firstSlot?.id;
+    if (bookedSlotId != null) {
+      _setDoctorSlotBooked(oldBooking.doctorId, bookedSlotId, false);
+    }
     return true;
+  }
+
+  void _setDoctorSlotBooked(int doctorId, int slotId, bool isBooked) {
+    final docIndex = _doctors.indexWhere((d) => d.id == doctorId);
+    if (docIndex == -1) return;
+    final doctor = _doctors[docIndex];
+    final updatedSlots = doctor.slots
+        .map(
+          (s) => s.id == slotId
+              ? AppointmentModel(
+                  id: s.id,
+                  date: s.date,
+                  startTime: s.startTime,
+                  endTime: s.endTime,
+                  isBooked: isBooked,
+                )
+              : s,
+        )
+        .toList();
+    _doctors[docIndex] = DoctorModel(
+      id: doctor.id,
+      name: doctor.name,
+      specialty: doctor.specialty,
+      image: doctor.image,
+      clinicLocation: doctor.clinicLocation,
+      about: doctor.about,
+      rating: doctor.rating,
+      reviewsCount: doctor.reviewsCount,
+      sessionPrice: doctor.sessionPrice,
+      isAvailable: doctor.isAvailable,
+      slots: updatedSlots,
+      bookingTypes: doctor.bookingTypes,
+    );
   }
 
   BookingModel? updateBooking({
@@ -358,7 +454,29 @@ class PatientMockDataSource {
     return updated;
   }
 
-  // ─────────────────────────── الدكاترة ───────────────────────────
+  BookingModel? updateConsultationStatus({
+    required int bookingId,
+    required int patientId,
+    required int doctorId,
+    required bool isStart,
+  }) {
+    var index = _appointments.indexWhere((b) => b.id == bookingId);
+    if (index == -1) {
+      index = _appointments.indexWhere(
+        (b) => b.patientId == patientId && b.doctorId == doctorId,
+      );
+    }
+    if (index == -1) return null;
+
+    final updated = _appointments[index].copyWith(
+      status: isStart
+          ? AppointmentStatus.inProgress
+          : AppointmentStatus.completed,
+    );
+    _appointments[index] = updated;
+    return updated;
+  }
+
 
   List<DoctorModel> _buildDoctors() {
     MockData.setLocale(MockLocale.ar);
@@ -411,7 +529,6 @@ class PatientMockDataSource {
             date: dateStr,
             startTime: start,
             endTime: end,
-            // Leave most slots open, mark a few as booked to test disabled UI states.
             isBooked: (dayOffset + t + doctorIndex) % 5 == 0,
           ),
         );
@@ -420,12 +537,42 @@ class PatientMockDataSource {
     return slots;
   }
 
-  // ─────────────────────────── الحجوزات ───────────────────────────
+
+  List<PatientDetailsModel> _buildPatients() {
+    return List.generate(_patientSeeds.length, (i) {
+      final (name, gender, age, phone, city, reason, summary) =
+          _patientSeeds[i];
+      final patientId = 500 + i;
+      return PatientDetailsModel(
+        id: patientId,
+        name: name,
+        image: MockData.image(category: 'people'),
+        age: age,
+        gender: gender,
+        phone: phone,
+        city: city,
+        visitReason: reason,
+        medicalSummary: summary,
+        visits: [
+          const PatientVisitModel(date: 'الإثنين، 14 سبتمبر', time: '2:00 م'),
+          const PatientVisitModel(date: 'الخميس، 24 سبتمبر', time: '4:00 م'),
+        ],
+        prescriptions: [
+          PatientPrescriptionModel(
+            id: patientId * 10 + 1,
+            code: 'Rx-2025-08${i + 1}',
+            date: '١٤ أكتوبر ٢٠٢٥',
+            note: 'حبة واحدة يومياً بعد وجبة الإفطار لمدة شهر.',
+          ),
+        ],
+      );
+    });
+  }
+
 
   List<BookingModel> _buildAppointments() {
     final now = DateTime.now();
 
-    // (رقم الدكتور، فرق الأيام عن النهارده، رقم الوقت، الحالة)
     const plan = <(int, int, int, AppointmentStatus)>[
       (0, 1, 0, AppointmentStatus.upcoming),
       (1, 3, 1, AppointmentStatus.upcoming),
@@ -442,6 +589,7 @@ class PatientMockDataSource {
       return _booking(
         id: 900 + i,
         doctor: _doctors[doctorIndex],
+        patient: _patients[i % _patients.length],
         status: status,
         date: day.apiDate,
         start: start,
@@ -449,12 +597,12 @@ class PatientMockDataSource {
       );
     });
 
-    // موعد بعد 10 دقايق لتجربة بادج "يبدو قريبا" (امسحه لو مش عايزه)
     final soon = now.add(const Duration(minutes: 10));
     bookings.add(
       _booking(
         id: 990,
         doctor: _doctors[3],
+        patient: _patients[5],
         status: AppointmentStatus.upcoming,
         date: soon.apiDate,
         start: _hhmm(soon),
@@ -462,12 +610,12 @@ class PatientMockDataSource {
       ),
     );
 
-    // موعد جاري الآن لتجربة فلتر وبادج "جاري الآن"
     final ongoingStart = now.subtract(const Duration(minutes: 10));
     bookings.add(
       _booking(
         id: 991,
         doctor: _doctors[4],
+        patient: _patients[6],
         status: AppointmentStatus.upcoming,
         date: ongoingStart.apiDate,
         start: _hhmm(ongoingStart),
@@ -481,6 +629,7 @@ class PatientMockDataSource {
   BookingModel _booking({
     required int id,
     required DoctorModel doctor,
+    required PatientDetailsModel patient,
     required AppointmentStatus status,
     required String date,
     required String start,
@@ -497,6 +646,9 @@ class PatientMockDataSource {
       bookingType: doctor.bookingTypes.first.value,
       paymentMethod: 'cash',
       status: status,
+      patientId: patient.id,
+      patientName: patient.name,
+      patientImage: patient.image,
       slots: [
         AppointmentModel(
           id: id,
@@ -509,12 +661,10 @@ class PatientMockDataSource {
     );
   }
 
-  // ─────────────────────────── الوصفات الطبية ───────────────────────────
 
   List<PrescriptionModel> _buildPrescriptions() {
     final now = DateTime.now();
 
-    // (رقم الدكتور، فرق الأيام عن النهارده)
     const plan = <(int, int)>[
       (0, -10),
       (1, -40),

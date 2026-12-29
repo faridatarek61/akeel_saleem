@@ -1,4 +1,5 @@
 import 'package:akel_saleem/core/data/injectable/injectable.dart';
+import 'package:akel_saleem/features/doctor_features/auth/register/view/screens/register_screen.dart';
 import 'package:akel_saleem/features/doctor_features/doctor_nav_bar/view/screens/doctor_bottom_nav.dart';
 import 'package:akel_saleem/features/doctor_features/home_doctor/view/screens/home_doctor_screen.dart';
 import 'package:akel_saleem/features/doctor_features/home_doctor/view_model/cubit/home_doctor_cubit.dart';
@@ -33,8 +34,10 @@ import 'package:akel_saleem/features/shared_features/auth/login/view/screens/log
 import 'package:akel_saleem/features/shared_features/auth/login/view_model/cubit/login_cubit.dart';
 import 'package:akel_saleem/features/shared_features/auth/on_boarding/view/screens/on_boarding_screen.dart';
 import 'package:akel_saleem/features/shared_features/auth/on_boarding/view/screens/splash_screen.dart';
+import 'package:akel_saleem/features/shared_features/chat/view/screens/chat_screen.dart';
 import 'package:akel_saleem/utils/routes/app_routes.dart';
 import 'package:akel_saleem/utils/routes/route_not_found.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -45,6 +48,9 @@ Route manageRoutes(RouteSettings settings) {
       return MaterialPageRoute(builder: (context) => const LogosplashScreen());
     case AppRoutes.OnBoardingScreen:
       return MaterialPageRoute(builder: (context) => const OnboardingScreen());
+    case AppRoutes.DoctorRegisterScreen:
+      return MaterialPageRoute(builder: (context) => const DoctorRegisterScreen());
+
     case AppRoutes.EditProfileScreen:
       return MaterialPageRoute(builder: (context) => BlocProvider(
           create: (_) => getIt<EditProfileCubit>(),
@@ -175,20 +181,18 @@ Route manageRoutes(RouteSettings settings) {
       return MaterialPageRoute(builder: (context) => BlocProvider(
           create: (_) => getIt<CreateAccountCubit>(),
           child: const CreateAccountScreen()));
- /*   case AppRoutes.ChatUsersScreen:
-      return MaterialPageRoute(builder: (context) => const ChatUsersScreen());
     case AppRoutes.ChatScreen:
       final args = settings.arguments as Map<String, dynamic>?;
       return MaterialPageRoute(
         builder: (context) => ChatScreen(
-          chatId: args?['chatId'] as String? ?? 'demo',
+          chatId: args?['chatId'] as String? ?? '',
           myUid: args?['myUid'] as String?,
           otherUid: args?['otherUid'] as String?,
-          otherName: args?['otherName'] as String? ?? 'د. ليلى فؤاد',
+          otherName: args?['otherName'] as String? ?? 'chat'.tr(),
           otherFcmToken: args?['otherFcmToken'] as String?,
           otherAvatarUrl: args?['otherAvatarUrl'] as String?,
         ),
-      );*/
+      );
 
     default:
       return MaterialPageRoute(builder: (context) => const RouteNotFound());

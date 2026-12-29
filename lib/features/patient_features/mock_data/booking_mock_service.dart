@@ -12,7 +12,6 @@ import 'package:injectable/injectable.dart';
 import '../booking/view_model/service/booking_service.dart';
 
 
-/// Mock implementation of [BookingService] for testing booking features without an API.
 @Injectable(as: BookingService, env: [AppDataEnv.mock])
 class BookingMockService implements BookingService {
   final PatientMockDataSource _data;

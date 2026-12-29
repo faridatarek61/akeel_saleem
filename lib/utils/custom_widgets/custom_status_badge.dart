@@ -9,7 +9,6 @@ class StatusBadge extends StatelessWidget {
 
   const StatusBadge._(this._labelKey, this._color, {super.key});
 
-  // ─── حالات الحجز ───
   const StatusBadge.completed({Key? key})
       : this._('statusCompleted', const Color(0xFF2E9E5B), key: key);
 
@@ -28,7 +27,6 @@ class StatusBadge extends StatelessWidget {
   const StatusBadge.upcoming({Key? key})
       : this._('statusUpcoming', const Color(0xFF2F6FE4), key: key);
 
-  // ─── حالة الدكتور ───
   const StatusBadge.available({Key? key})
       : this._('available', const Color(0xFF2E9E5B), key: key);
 

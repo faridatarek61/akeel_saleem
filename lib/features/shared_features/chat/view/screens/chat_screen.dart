@@ -1,12 +1,12 @@
-/*import 'package:akel_saleem/core/data/injectable/injectable.dart';
+import 'package:akel_saleem/core/data/injectable/injectable.dart';
 import 'package:akel_saleem/core/hive_storage/hive_token.dart';
-import 'package:akel_saleem/features/shared_features/chat/model/message_model.dart';
 import 'package:akel_saleem/features/shared_features/chat/view/widgets/chat_app_bar.dart';
 import 'package:akel_saleem/features/shared_features/chat/view/widgets/chat_bubble.dart';
 import 'package:akel_saleem/features/shared_features/chat/view/widgets/chat_input_bar.dart';
 import 'package:akel_saleem/features/shared_features/chat/view_model/cubit/chat_cubit.dart';
 import 'package:akel_saleem/features/shared_features/chat/view_model/cubit/chat_states.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -23,7 +23,7 @@ class ChatScreen extends StatefulWidget {
     required this.chatId,
     this.myUid,
     this.otherUid,
-    this.otherName = 'د. ليلى فؤاد',
+    required this.otherName,
     this.otherFcmToken,
     this.otherAvatarUrl,
   });
@@ -36,41 +36,11 @@ class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
   late final ChatCubit _chatCubit;
 
-  // Demo messages matching the design screenshot
-  final List<MessageModel> _demoMessages = [
-    MessageModel(
-      id: 'demo_1',
-      sender: 'patient',
-      text: 'مساء الخير دكتور',
-      time: DateTime.now().subtract(const Duration(minutes: 15)),
-    ),
-    MessageModel(
-      id: 'demo_2',
-      sender: 'patient',
-      text: 'راجعت التحاليل الجديدة كما طلبت',
-      time: DateTime.now().subtract(const Duration(minutes: 14)),
-    ),
-    MessageModel(
-      id: 'demo_3',
-      sender: 'doctor',
-      text: 'ممتاز، سأراجعها قبل موعدنا مباشرة',
-      time: DateTime.now().subtract(const Duration(minutes: 7)),
-    ),
-    MessageModel(
-      id: 'demo_4',
-      sender: 'patient',
-      text: 'شكراً دكتور، هل أبدأ الجرعة الجديدة اليوم؟',
-      time: DateTime.now().subtract(const Duration(minutes: 3)),
-    ),
-  ];
-
   @override
   void initState() {
     super.initState();
     _chatCubit = getIt<ChatCubit>();
-    if (widget.chatId.isNotEmpty && widget.chatId != 'demo') {
-      _chatCubit.getMessages(widget.chatId);
-    }
+    _chatCubit.getMessages(widget.chatId);
   }
 
   @override
@@ -85,7 +55,7 @@ class _ChatScreenState extends State<ChatScreen> {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 250),
           curve: Curves.easeOut,
         );
       }
@@ -95,10 +65,11 @@ class _ChatScreenState extends State<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     final appUser = TokenStorage.user;
-    final myEmail = _chatCubit.currentUserEmail ?? appUser?.email ?? 'me';
+    final myEmail = _chatCubit.currentUserEmail ?? appUser?.email ?? '';
     final myUid =
-        widget.myUid ?? _chatCubit.currentUserId ?? appUser?.uid ?? 'me';
-    final myName = appUser?.fullName ?? myEmail;
+        widget.myUid ?? _chatCubit.currentUserId ?? appUser?.uid ?? 'doctor';
+    final myName =
+        (appUser?.fullName.isNotEmpty == true) ? appUser!.fullName : myEmail;
 
     return BlocProvider.value(
       value: _chatCubit,
@@ -131,32 +102,48 @@ class _ChatScreenState extends State<ChatScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           backgroundColor: ColorManager.primary,
-                          content: Text(state.failure),
+                          content: Text(state.message),
                         ),
                       );
                     }
                   },
                   builder: (context, state) {
-                    List<MessageModel> messages = [];
-
-                    if (widget.chatId == 'demo') {
-                      messages = _demoMessages;
-                    } else if (state is ChatLoaded) {
-                      messages = state.messages;
-                      if (messages.isEmpty) {
-                        messages = _demoMessages;
-                      }
-                    } else if (state is ChatLoading) {
+                    if (state is ChatLoading && _chatCubit.lastMessages.isEmpty) {
                       return const Center(
                         child: CircularProgressIndicator(
                           color: ColorManager.primary,
                         ),
                       );
-                    } else if (state is ChatError) {
-                      // Fallback to demo messages if Firestore is not yet configured
-                      messages = _demoMessages;
-                    } else {
-                      messages = _demoMessages;
+                    }
+
+                    if (state is ChatError && _chatCubit.lastMessages.isEmpty) {
+                      return Center(
+                        child: Text(
+                          state.message,
+                          style: const TextStyle(
+                            fontFamily: 'Ping AR + LT',
+                            fontSize: 14,
+                            color: ColorManager.gray66,
+                          ),
+                        ),
+                      );
+                    }
+
+                    final messages = state is ChatLoaded
+                        ? state.messages
+                        : _chatCubit.lastMessages;
+
+                    if (messages.isEmpty) {
+                      return Center(
+                        child: Text(
+                          context.tr('startChatNow'),
+                          style: const TextStyle(
+                            fontFamily: 'Ping AR + LT',
+                            fontSize: 14,
+                            color: ColorManager.gray66,
+                          ),
+                        ),
+                      );
                     }
 
                     return ListView.builder(
@@ -168,46 +155,21 @@ class _ChatScreenState extends State<ChatScreen> {
                       itemCount: messages.length,
                       itemBuilder: (context, index) {
                         final msg = messages[index];
-                        // In demo mode: 'doctor' is me if current view is doctor, or incoming
                         final isMe =
-                            widget.chatId == 'demo' || messages == _demoMessages
-                            ? msg.sender == 'doctor'
-                            : (msg.isSentBy(myEmail) || msg.isSentBy(myUid));
-
+                            msg.isSentBy(myUid) || msg.isSentBy(myEmail);
                         return ChatBubble(message: msg, isMe: isMe);
                       },
                     );
                   },
                 ),
               ),
-              BlocBuilder<ChatCubit, ChatState>(
-                builder: (context, state) {
-                  return ChatInputBar(
-                    isSending: state is SendMessageLoading,
-                    onSend: (text) {
-                      if (widget.chatId == 'demo' || widget.chatId.isEmpty) {
-                        setState(() {
-                          _demoMessages.add(
-                            MessageModel(
-                              id: DateTime.now().millisecondsSinceEpoch
-                                  .toString(),
-                              sender: 'doctor',
-                              text: text,
-                              time: DateTime.now(),
-                            ),
-                          );
-                        });
-                        _scrollToBottom();
-                      } else {
-                        _chatCubit.sendMessage(
-                          chatId: widget.chatId,
-                          text: text,
-                          receiverFcmToken: widget.otherFcmToken,
-                          receiverName: widget.otherName,
-                          senderName: myName,
-                        );
-                      }
-                    },
+              ChatInputBar(
+                onSend: (text) {
+                  _chatCubit.sendMessage(
+                    text,
+                    senderId: myUid,
+                    receiverFcmToken: widget.otherFcmToken,
+                    senderName: myName,
                   );
                 },
               ),
@@ -217,4 +179,4 @@ class _ChatScreenState extends State<ChatScreen> {
       ),
     );
   }
-}*/
+}

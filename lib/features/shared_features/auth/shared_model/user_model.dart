@@ -1,5 +1,4 @@
 class UserModel {
-  // Personal Information
   final String uid;
   final String fullName;
   final String emailNumber;
@@ -8,19 +7,16 @@ class UserModel {
   final String? password;
   final String? imageUrl;
 
-  // Professional Information
   final int yearsOfExperience;
   final String professionalLicenseNumber;
   final String specialization;
   final String workplace;
   final double consultationPrice;
 
-  // Uploaded Documents
   final String? medicalLicenseUrl;
   final String? personalIdUrl;
   final String? academicCertificatesUrl;
 
-  // Account Information
   final bool acceptedTerms;
   final bool isemailVerified;
   final String accountStatus;

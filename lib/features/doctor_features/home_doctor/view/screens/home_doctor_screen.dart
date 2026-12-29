@@ -1,5 +1,6 @@
 import 'package:akel_saleem/core/data/injectable/injectable.dart';
 import 'package:akel_saleem/core/hanell_error/failure_view.dart';
+import 'package:akel_saleem/features/doctor_features/home_doctor/view/widgets/home_header_doctor.dart';
 import 'package:akel_saleem/features/doctor_features/home_doctor/view/widgets/home_info_card.dart';
 import 'package:akel_saleem/features/doctor_features/home_doctor/view/widgets/newest_bookings_section.dart';
 import 'package:akel_saleem/features/doctor_features/home_doctor/view_model/cubit/home_doctor_cubit.dart';
@@ -13,6 +14,7 @@ import 'package:akel_saleem/utils/custom_widgets/title_section_custom.dart';
 import 'package:akel_saleem/utils/routes/app_routes.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -89,13 +91,13 @@ class HomeDoctorScreen extends StatelessWidget {
                 final doctorName = state is HomeDoctorSuccess &&
                         state.homeData.doctorName.trim().isNotEmpty
                     ? state.homeData.doctorName
-                    : 'د. أحمد سالم';
+                    : context.tr('defaultDoctorName');
 
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'مرحبا',
+                      context.tr('hello'),
                       style: AppTextStyles.font14W800whiteFF(fontSize: 18),
                     ),
                     Text(
@@ -130,7 +132,7 @@ class HomeDoctorScreen extends StatelessWidget {
           isScrollable: false,
           child: Column(
             children: [
-              const HomeHeader(),
+              const HomeHeaderDoctor(),
               Expanded(
                 child: RefreshIndicator(
                   onRefresh: () => _refresh(context),
@@ -162,7 +164,7 @@ class HomeDoctorScreen extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: HomeInfoCard(
-                                        title: "طلبات جديدة",
+                                        title: context.tr('newRequests'),
                                         icon: Icons.event_available_outlined,
                                         value: '${data.newRequestsCount}',
                                       ),
@@ -170,7 +172,7 @@ class HomeDoctorScreen extends StatelessWidget {
                                     const SizedBox(width: 15),
                                     Expanded(
                                       child: HomeInfoCard(
-                                        title: "مواعيد اليوم",
+                                        title: context.tr('todayAppointments'),
                                         icon: Icons.today_outlined,
                                         value: '${data.todayAppointmentsCount}',
                                       ),
@@ -182,7 +184,7 @@ class HomeDoctorScreen extends StatelessWidget {
                                   children: [
                                     Expanded(
                                       child: HomeInfoCard(
-                                        title: "إجمالي المرضى",
+                                        title: context.tr('totalPatients'),
                                         icon: Icons.people_outline,
                                         value: '${data.totalPatientsCount}',
                                       ),
@@ -190,7 +192,7 @@ class HomeDoctorScreen extends StatelessWidget {
                                     const SizedBox(width: 15),
                                     Expanded(
                                       child: HomeInfoCard(
-                                        title: "الجلسات المكتملة",
+                                        title: context.tr('completedSessions'),
                                         icon: Icons.check_circle_outline,
                                         value: '${data.completedSessionsCount}',
                                       ),
@@ -206,7 +208,7 @@ class HomeDoctorScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 20),
                       SectionTitleCustom(
-                        title: 'أحدث الحجوزات',
+                        title: context.tr('newestBookings'),
                         onAction: () =>
                             MainNavigationScreen.maybeOf(context)?.goTo(1),
                         ),

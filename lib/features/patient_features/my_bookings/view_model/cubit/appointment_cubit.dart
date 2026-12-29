@@ -7,34 +7,16 @@ import 'package:injectable/injectable.dart';
 @injectable
 class AppointmentCubit extends Cubit<AppointmentStates> {
   final HomeService homeService;
- // final PatientsBookingService patientsBookingService;
-  AppointmentCubit(this.homeService,  /*this.patientsBookingService*/ ) : super(AppointmentInitial());
+  AppointmentCubit(this.homeService) : super(AppointmentInitial());
 
   Future<void> getAppointments() async {
     safeEmit(AppointmentLoading());
 
     final result = await homeService.getAppointments();
 
-
     result.fold(
-          (failure) => safeEmit(AppointmentError(failure)),
-          (response) => safeEmit(AppointmentSuccess(response.data ?? [])),
+      (failure) => safeEmit(AppointmentError(failure)),
+      (response) => safeEmit(AppointmentSuccess(response.data ?? [])),
     );
   }
-
-
-/*
-  Future<void> getDoctorAppointments() async {
-    safeEmit(AppointmentLoading());
-
-    final result = await patientsBookingService.getDoctorAppointments();
-
-    result.fold(
-          (failure) => safeEmit(AppointmentError(failure)),
-          (response) => safeEmit(AppointmentSuccess(response.data ?? [])),
-    );
-  }
-*/
-
-
 }

@@ -28,6 +28,7 @@ abstract class AuthService {
     AuthParameter parameterData,
   );
   Future<Either<Failure, ApiResponse<dynamic>>> logout();
+  Future<Either<Failure, ApiResponse<dynamic>>> deleteAccount();
   Future<Either<Failure, ApiResponse<UserModel>>> editProfile(
     AuthParameter parameterData,
   );
@@ -122,6 +123,17 @@ class AuthApiService implements AuthService {
         return ApiResponse<dynamic>.fromJson(
           res.data,
           (json) => json,
+        );
+      });
+
+  Future<Either<Failure, ApiResponse<dynamic>>> deleteAccount() =>
+      handleFailure(() async {
+        final res = await dioClient.postData(
+          url: ConstantApi.deleteAccount,
+        );
+        return ApiResponse<dynamic>.fromJson(
+          res.data,
+              (json) => json,
         );
       });
 

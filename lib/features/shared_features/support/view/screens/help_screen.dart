@@ -1,4 +1,5 @@
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../widgets/info_shared_widgets.dart';
@@ -18,51 +19,25 @@ class HelpScreen extends StatefulWidget {
 }
 
 class _HelpScreenState extends State<HelpScreen> {
-  // أول سؤال مفتوح افتراضياً زي التصميم، و -1 معناها الكل مقفول
   int _expandedIndex = 0;
-
-  static const List<FaqModel> _faqs = [
-    FaqModel(
-      question: 'كيف أحجز موعداً مع طبيب؟',
-      answer:
-          'يمكنك البحث عن طبيب من صفحة الأطباء واختيار الموعد المناسب '
-          'والدفع إلكترونياً أو نقداً عند الحضور.',
-    ),
-    FaqModel(
-      question: 'كيف أحجز موعداً مع طبيب؟',
-      answer:
-          'يمكنك البحث عن طبيب من صفحة الأطباء واختيار الموعد المناسب '
-          'والدفع إلكترونياً أو نقداً عند الحضور.',
-    ),
-    FaqModel(
-      question: 'كيف أحجز موعداً مع طبيب؟',
-      answer:
-          'يمكنك البحث عن طبيب من صفحة الأطباء واختيار الموعد المناسب '
-          'والدفع إلكترونياً أو نقداً عند الحضور.',
-    ),
-    FaqModel(
-      question: 'كيف أحجز موعداً مع طبيب؟',
-      answer:
-          'يمكنك البحث عن طبيب من صفحة الأطباء واختيار الموعد المناسب '
-          'والدفع إلكترونياً أو نقداً عند الحضور.',
-    ),
-    FaqModel(
-      question: 'كيف أحجز موعداً مع طبيب؟',
-      answer:
-          'يمكنك البحث عن طبيب من صفحة الأطباء واختيار الموعد المناسب '
-          'والدفع إلكترونياً أو نقداً عند الحضور.',
-    ),
-  ];
 
   @override
   Widget build(BuildContext context) {
+    final faqs = List.generate(
+      5,
+      (_) => FaqModel(
+        question: context.tr('faqHowToBookQ'),
+        answer: context.tr('faqHowToBookA'),
+      ),
+    );
+
     return InfoPageScaffold(
-      title: 'المساعدة',
+      title: context.tr('profile.help'),
       body: Column(
         children: [
-          for (var i = 0; i < _faqs.length; i++) ...[
+          for (var i = 0; i < faqs.length; i++) ...[
             FaqItem(
-              faq: _faqs[i],
+              faq: faqs[i],
               isExpanded: _expandedIndex == i,
               onTap: () =>
                   setState(() => _expandedIndex = _expandedIndex == i ? -1 : i),

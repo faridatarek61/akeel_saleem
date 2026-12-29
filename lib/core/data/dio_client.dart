@@ -37,7 +37,6 @@ class DioClient {
   static String get lang =>
       navigatorKey.currentContext?.locale.languageCode ?? 'ar';
 
-  // GET
   Future<Response> getData({
     required String url,
     Map<String, dynamic>? query,
@@ -50,7 +49,6 @@ class DioClient {
     );
   }
 
-  // POST
   Future<Response> postData({
     required String url,
     dynamic data,
@@ -65,7 +63,6 @@ class DioClient {
     );
   }
 
-  // PUT
   Future<Response> putData({
     required String url,
     dynamic data,
@@ -80,7 +77,6 @@ class DioClient {
     );
   }
 
-  // DELETE
   Future<Response> deleteData({
     required String url,
     dynamic data,

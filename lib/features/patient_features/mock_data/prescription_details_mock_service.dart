@@ -8,7 +8,6 @@ import 'package:akel_saleem/features/patient_features/prescription_details/view_
 import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
 
-/// Mock implementation of [PrescriptionDetailsService] for testing without an API.
 @Injectable(as: PrescriptionDetailsService, env: [AppDataEnv.mock])
 class PrescriptionDetailsMockService implements PrescriptionDetailsService {
   final PatientMockDataSource _data;

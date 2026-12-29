@@ -1,4 +1,5 @@
 
+import 'package:akel_saleem/features/doctor_features/doctor_profile/view/screens/doctor_profile_screen.dart';
 import 'package:akel_saleem/features/doctor_features/home_doctor/view/screens/home_doctor_screen.dart';
 import 'package:akel_saleem/features/doctor_features/patients_bookings/view/screens/patients_booking_screen.dart';
 import 'package:akel_saleem/features/shared_features/bottom_nav/model/bottom_nav_item_model.dart';
@@ -39,7 +40,7 @@ class DoctorNavigation extends StatelessWidget {
 
           title: context.tr('navProfile'),
           image: ImageAssets.profile_icon,
-          page: const PatientsBookingScreen(),
+          page: const DoctorProfileScreen(),
         ),
       ],
     );  }

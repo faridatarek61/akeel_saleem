@@ -6,12 +6,14 @@ import 'package:akel_saleem/features/patient_features/booking_details/view/widge
 import 'package:akel_saleem/features/patient_features/booking_details/view_model/cubit/booking_details_cubit.dart';
 import 'package:akel_saleem/features/patient_features/booking_details/view_model/cubit/booking_details_states.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/model/booking_type.dart';
+import 'package:akel_saleem/features/shared_features/chat/view_model/cubit/chat_cubit.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_back_ground.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_bottom_sheet.dart';
 import 'package:akel_saleem/utils/routes/app_routes.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import "package:akel_saleem/features/patient_features/doctor_details/model/doctor_args.dart";
@@ -81,7 +83,27 @@ class BookingDetailsScreen extends StatelessWidget {
                         children: [
                           BookingDetailsCard(booking: booking),
                           const SizedBox(height: 12),
-                          const ContactActionsRow(),
+                          ContactActionsRow(
+                            onChat: () {
+                              final myUid =
+                                  FirebaseAuth.instance.currentUser?.uid ??
+                                      'patient_${booking.patientId > 0 ? booking.patientId : 500}';
+                              final doctorUid =
+                                  'doctor_${booking.doctorId > 0 ? booking.doctorId : 1}';
+
+                              Navigator.pushNamed(
+                                context,
+                                AppRoutes.ChatScreen,
+                                arguments: {
+                                  'chatId': buildChatId(myUid, doctorUid),
+                                  'myUid': myUid,
+                                  'otherUid': doctorUid,
+                                  'otherName': booking.doctorName,
+                                  'otherAvatarUrl': booking.doctorImage,
+                                },
+                              );
+                            },
+                          ),
                         ],
                       ),
                     ),

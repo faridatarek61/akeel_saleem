@@ -1,6 +1,5 @@
 class ImageAssets {
 
-  ///// images
   static const String _imageBasePath = "assets/images/";
   static const String logo = "${_imageBasePath}logo_akel.png";
   static const String logoSplash="${_imageBasePath}logoSplash.png";
@@ -22,7 +21,6 @@ class ImageAssets {
 static const String TestImage ="${_imageBasePath}test_image.png";
 static const String menuIcon ="${_imageBasePath}menu-board.png";
 static const String logoSplashdark ="${_imageBasePath}logo_splash_dark.png";
-  ///// lotties
   static const String _lottieBasePath = "assets/lotties/";
   static const String eror_akl ="${_lottieBasePath}Err_purple.lottie";
 

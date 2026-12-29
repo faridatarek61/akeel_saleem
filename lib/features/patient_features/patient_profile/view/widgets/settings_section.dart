@@ -12,12 +12,14 @@ class SettingsSection extends StatelessWidget {
   final bool notificationsEnabled;
   final ValueChanged<bool>? onNotificationsChanged;
   final VoidCallback? onLanguageTap;
+  final VoidCallback? onAvailabilityTap;
 
   const SettingsSection({
     super.key,
     required this.notificationsEnabled,
     this.onNotificationsChanged,
     this.onLanguageTap,
+    this.onAvailabilityTap,
   });
 
   @override
@@ -26,6 +28,15 @@ class SettingsSection extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Column(
         children: [
+
+          if (onAvailabilityTap != null) ...[
+            ProfileTile(
+              icon: Icons.access_time_rounded,
+              title: 'profile.availability'.tr(),
+              onTap: onAvailabilityTap,
+            ),
+            const Divider(height: 1),
+          ],
           ProfileTile(
             icon: Icons.notifications_none_rounded,
             title: 'profile.notifications'.tr(),

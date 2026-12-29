@@ -3,9 +3,9 @@ import 'package:akel_saleem/core/hanell_error/handel_failure.dart';
 import 'package:akel_saleem/core/notification/messaging_config.dart';
 import 'package:akel_saleem/features/shared_features/chat/model/chat_remote_data_source.dart';
 import 'package:akel_saleem/features/shared_features/chat/model/chat_repository.dart';
-import 'package:akel_saleem/features/shared_features/chat/model/chat_user_model.dart';
 import 'package:akel_saleem/features/shared_features/chat/model/message_model.dart';
 import 'package:either_dart/either.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:injectable/injectable.dart';
 
 @LazySingleton(as: ChatRepository)
@@ -23,19 +23,19 @@ class ChatRepositoryImpl implements ChatRepository {
   Future<Either<Failure, void>> sendMessage(
     String chatId,
     String text, {
+    String? senderId,
     String? receiverFcmToken,
-    String? receiverName,
     String? senderName,
   }) =>
       handleFailure(() async {
-        await remoteDataSource.sendMessage(chatId, text);
+        await remoteDataSource.sendMessage(chatId, text, senderId: senderId);
 
         if (receiverFcmToken != null && receiverFcmToken.trim().isNotEmpty) {
-          final myId = remoteDataSource.getCurrentUserId() ?? '';
+          final myId = senderId ?? remoteDataSource.getCurrentUserId() ?? '';
           final myEmail = remoteDataSource.getCurrentUser() ?? '';
           await sendNotification(
             token: receiverFcmToken,
-            title: senderName ?? myEmail.split('@').first,
+            title: senderName ?? (myEmail.isNotEmpty ? myEmail.split('@').first : 'newMessage'.tr()),
             body: text,
             data: {
               'chatId': chatId,
@@ -48,20 +48,8 @@ class ChatRepositoryImpl implements ChatRepository {
       });
 
   @override
-  Stream<List<ChatUserModel>> getUsers() {
-    return remoteDataSource.getUsers();
-  }
-
-  @override
-  Future<Either<Failure, void>> saveCurrentUser() =>
-      handleFailure(() => remoteDataSource.saveCurrentUser());
-
-  @override
   String? getCurrentUser() => remoteDataSource.getCurrentUser();
 
   @override
   String? getCurrentUserId() => remoteDataSource.getCurrentUserId();
-
-  @override
-  Future<void> signOut() => remoteDataSource.signOut();
 }

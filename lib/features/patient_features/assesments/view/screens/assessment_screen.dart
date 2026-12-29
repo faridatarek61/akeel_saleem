@@ -5,6 +5,7 @@ import 'package:akel_saleem/features/patient_features/assesments/view_model/cubi
 import 'package:akel_saleem/features/patient_features/assesments/view_model/cubit/assessment_states.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_button.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -62,7 +63,7 @@ class _AssessmentsView extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('الاختبارات النفسية'),
+            title: Text(context.tr('psychTestsTitle')),
             centerTitle: true,
           ),
           body: Padding(
@@ -76,18 +77,18 @@ class _AssessmentsView extends StatelessWidget {
                     onRefresh: cubit.loadHistory,
                     child: state.history.isEmpty
                         ? ListView(
-                      children: const [
-                        SizedBox(height: 120),
-                        Center(child: Text('لا توجد نتائج سابقة')),
+                      children: [
+                        const SizedBox(height: 120),
+                        Center(child: Text(context.tr('noPreviousResults'))),
                       ],
                     )
                         : ListView(
                       children: [
-                        const Padding(
-                          padding: EdgeInsets.only(bottom: 8),
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
                           child: Text(
-                            'النتائج السابقة',
-                            style: TextStyle(
+                            context.tr('previousResults'),
+                            style: const TextStyle(
                                 fontSize: 12, color: ColorManager.borderColor),
                           ),
                         ),
@@ -98,7 +99,7 @@ class _AssessmentsView extends StatelessWidget {
                   ),
                 ),
                 CustomButton(
-                  text: 'بدء اختبار جديد',
+                  text: context.tr('startNewTest'),
                   child: starting
                       ? const SizedBox(
                     height: 22,

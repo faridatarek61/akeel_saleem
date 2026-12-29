@@ -2,6 +2,7 @@ import 'package:akel_saleem/features/patient_features/assesments/model/assessmen
 import 'package:akel_saleem/utils/custom_widgets/custom_button.dart';
 import 'package:akel_saleem/utils/image_assets_manager.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../utils/style/app_text_style.dart';
@@ -31,7 +32,7 @@ class ResultSheet extends StatelessWidget {
           children: [
             Image.asset(ImageAssets.TestImage,height:110,width: 110,),
             const SizedBox(height: 8),
-            Text('نتيجة $title', style:  AppTextStyles.font16W700black1A(fontSize: 14)),
+            Text(context.tr('resultOf', namedArgs: {'title': title}), style:  AppTextStyles.font16W700black1A(fontSize: 14)),
             const SizedBox(height: 12),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -54,9 +55,9 @@ class ResultSheet extends StatelessWidget {
               style:  AppTextStyles.font16W700black1A(fontSize: 15, color: Colors.grey),
             ),
             const SizedBox(height: 20),
-            CustomButton(text: 'الرئيسية', onPressed: onHome,fontColor: ColorManager.primary,color: ColorManager.whiteFF, ),
+            CustomButton(text: context.tr('navHome'), onPressed: onHome,fontColor: ColorManager.primary,color: ColorManager.whiteFF, ),
             const SizedBox(height: 10),
-            CustomButton(text: 'اختبار جديد', onPressed: onNewTest),
+            CustomButton(text: context.tr('newTest'), onPressed: onNewTest),
           ],
         ),
       ),

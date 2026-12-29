@@ -7,7 +7,6 @@ import 'package:akel_saleem/features/patient_features/mock_data/patient_mock_dat
 import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
 
-/// Mock implementation of [HomeDoctorService] for testing doctor home without an API.
 @Injectable(as: HomeDoctorService, env: [AppDataEnv.mock])
 class HomeDoctorMockService implements HomeDoctorService {
   final PatientMockDataSource _data;

@@ -18,6 +18,8 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
+    final hasAvatar = avatarUrl != null && avatarUrl!.trim().isNotEmpty;
+
     return SafeArea(
       bottom: false,
       child: Container(
@@ -25,33 +27,6 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Row(
           children: [
-            const Spacer(),
-            // Title (Doctor / Contact Name)
-            Text(
-              title,
-              style: const TextStyle(
-                fontFamily: 'Ping AR + LT',
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
-                color: ColorManager.black1A,
-              ),
-            ),
-            const SizedBox(width: 12),
-            // Avatar
-            CircleAvatar(
-              radius: 20,
-              backgroundColor: ColorManager.linear3,
-              backgroundImage: avatarUrl != null && avatarUrl!.isNotEmpty
-                  ? (avatarUrl!.startsWith('http')
-                      ? NetworkImage(avatarUrl!)
-                      : AssetImage(avatarUrl!) as ImageProvider)
-                  : const AssetImage('assets/images/logo_akel.png'),
-              child: (avatarUrl == null || avatarUrl!.isEmpty)
-                  ? const Icon(Icons.person, color: ColorManager.primary, size: 22)
-                  : null,
-            ),
-            const SizedBox(width: 12),
-            // Circular Back Button
             InkWell(
               onTap: onBack ?? () => Navigator.maybePop(context),
               borderRadius: BorderRadius.circular(22),
@@ -71,10 +46,42 @@ class ChatAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
                 child: const Center(
                   child: Icon(
-                    Icons.arrow_forward_rounded,
+                    Icons.arrow_back,
                     color: ColorManager.black1A,
                     size: 20,
                   ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: ColorManager.linear3,
+              backgroundImage: hasAvatar
+                  ? (avatarUrl!.startsWith('http')
+                      ? NetworkImage(avatarUrl!)
+                      : AssetImage(avatarUrl!) as ImageProvider)
+                  : null,
+              onBackgroundImageError: hasAvatar ? (_, _) {} : null,
+              child: hasAvatar
+                  ? null
+                  : const Icon(
+                      Icons.person,
+                      color: ColorManager.primary,
+                      size: 22,
+                    ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontFamily: 'Ping AR + LT',
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                  color: ColorManager.black1A,
                 ),
               ),
             ),

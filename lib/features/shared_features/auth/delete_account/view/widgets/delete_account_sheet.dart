@@ -20,8 +20,8 @@ Future<void> showDeleteAccountSheet(
     context: context,
     imageBackground: const Color(0xFFFDE8E8),
     image: Image.asset(ImageAssets.profile_delet),
-    title: 'profile.logout'.tr(),
-    description: 'logout_confirm'.tr(),
+    title: 'profile.deleteAccount'.tr(),
+    description: 'deleteAccount_confirm'.tr(),
     child: Row(
       children: [
         Expanded(
@@ -48,7 +48,7 @@ Future<void> showDeleteAccountSheet(
               final navigator = Navigator.of(context, rootNavigator: true);
               Navigator.pop(context);
 
-              await getIt<AuthService>().logout();
+              await getIt<AuthService>().deleteAccount();
               await TokenStorage.clear();
               onConfirm?.call();
 

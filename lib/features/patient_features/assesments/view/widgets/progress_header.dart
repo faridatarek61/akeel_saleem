@@ -1,4 +1,5 @@
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 
@@ -19,7 +20,7 @@ class ProgressHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('$current من $total',
+        Text(context.tr('progressOf', namedArgs: {'current': '$current', 'total': '$total'}),
             style: const TextStyle(fontSize: 13, color:ColorManager.primary,fontWeight: FontWeight.w600)),
         const SizedBox(height: 4),
         ClipRRect(

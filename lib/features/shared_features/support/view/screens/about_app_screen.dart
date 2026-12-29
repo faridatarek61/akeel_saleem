@@ -1,27 +1,22 @@
 import 'package:akel_saleem/features/shared_features/support/view/widgets/info_shared_widgets.dart';
 import 'package:akel_saleem/features/shared_features/support/view/widgets/info_text_card.dart';
 import 'package:akel_saleem/utils/image_assets_manager.dart';
-import 'package:akel_saleem/utils/style/color_manager.dart' hide ColorManager;
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AboutAppScreen extends StatelessWidget {
   const AboutAppScreen({super.key});
 
-  static const String _desc =
-      'تطبيق عقل سليم وجهتك الأولى للرعاية الصحية النفسية، تربطك بأفضل '
-      'المتخصصين في مجال الصحة النفسية بطريقة سهلة وآمنة.';
-
   @override
   Widget build(BuildContext context) {
+    final desc = context.tr('aboutAppDesc');
     return InfoPageScaffold(
-      title: 'عن التطبيق',
+      title: context.tr('profile.about_app'),
       body: Column(
         children: [
           const SizedBox(height: 8),
-          // TODO: غيّري المسار لمسار اللوجو عندك (مثلاً ImageAssets.logo)
           Image.asset(
-
-           ImageAssets.logoSplashdark,
+            ImageAssets.logoSplashdark,
             height: 100,
             fit: BoxFit.contain,
             errorBuilder: (_, __, ___) => const Icon(
@@ -30,22 +25,21 @@ class AboutAppScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-           Text(
-            _desc,
+          Text(
+            desc,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 17,
               fontWeight: FontWeight.w600,
               height: 1.7,
-
             ),
           ),
           const SizedBox(height: 16),
-          const InfoTextCard(text: _desc),
+          InfoTextCard(text: desc),
           const SizedBox(height: 12),
-          const InfoTextCard(text: _desc),
+          InfoTextCard(text: desc),
           const SizedBox(height: 12),
-          const InfoTextCard(text: _desc),
+          InfoTextCard(text: desc),
           const SizedBox(height: 28),
           const SocialMediaSection(),
         ],

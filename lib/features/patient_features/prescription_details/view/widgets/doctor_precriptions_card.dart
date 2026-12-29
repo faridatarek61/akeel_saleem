@@ -4,6 +4,7 @@ import 'package:akel_saleem/utils/custom_widgets/white_section_card.dart';
 import 'package:akel_saleem/utils/image_assets_manager.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class DoctorPrecriptionsCard extends StatelessWidget {
@@ -33,8 +34,7 @@ class DoctorPrecriptionsCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "الطبيب المعالج"
-                    ,
+                    context.tr('treatingDoctor'),
                     style: AppTextStyles.font16W700black1A(),
                   ),
                 ],

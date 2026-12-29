@@ -49,7 +49,7 @@ class ProfileTile extends StatelessWidget {
             ),
             trailing ??
                 Transform.flip(
-                  flipX: Directionality.of(context) == TextDirection.ltr,
+
                   child: const Icon(
                     Icons.chevron_right,
                     size: 25,

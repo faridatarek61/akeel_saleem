@@ -1,6 +1,7 @@
 import 'package:akel_saleem/features/patient_features/assesments/view_model/cubit/assessment_cubit.dart';
 import 'package:akel_saleem/features/patient_features/assesments/view_model/cubit/assessment_states.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_button.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -118,7 +119,7 @@ class AssessmentQuestionScreen extends StatelessWidget {
                     ),
                   )
                       : null,
-                  text: submitting ? null : (state.isLast ? 'إنهاء' : 'التالي'),
+                  text: submitting ? null : (state.isLast ? context.tr('finishBtn') : context.tr('next')),
                 ),
                 SizedBox(height: 100,)
               ],

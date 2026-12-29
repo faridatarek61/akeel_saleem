@@ -10,6 +10,13 @@ import 'package:injectable/injectable.dart';
 
 abstract class PatientsBookingService {
   Future<Either<Failure, ApiResponse<List<BookingModel>>>> getDoctorAppointments();
+
+  Future<Either<Failure, ApiResponse<BookingModel>>> updateConsultationStatus({
+    required int bookingId,
+    required int patientId,
+    required int doctorId,
+    required bool isStart,
+  });
 }
 
 @Injectable(as: PatientsBookingService, env: [AppDataEnv.api])
@@ -23,9 +30,32 @@ class PatientsBookingApiService implements PatientsBookingService {
         final res = await dioClient.getData(url: ConstantApi.DoctorAppointments);
         return ApiResponse<List<BookingModel>>.fromJson(
           res.data,
-              (json) => (json as List)
+          (json) => (json as List)
               .map((e) => BookingModel.fromJson(e as Map<String, dynamic>))
               .toList(),
+        );
+      });
+
+  @override
+  Future<Either<Failure, ApiResponse<BookingModel>>> updateConsultationStatus({
+    required int bookingId,
+    required int patientId,
+    required int doctorId,
+    required bool isStart,
+  }) =>
+      handleFailure(() async {
+        final res = await dioClient.postData(
+          url: ConstantApi.toggleConsultation,
+          data: {
+            'booking_id': bookingId,
+            'patient_id': patientId,
+            'doctor_id': doctorId,
+            'is_start': isStart,
+          },
+        );
+        return ApiResponse<BookingModel>.fromJson(
+          res.data,
+          (json) => BookingModel.fromJson(json as Map<String, dynamic>),
         );
       });
 }

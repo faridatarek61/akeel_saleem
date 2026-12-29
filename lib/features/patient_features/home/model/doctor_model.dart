@@ -41,7 +41,7 @@ class DoctorModel {
       reviewsCount: int.tryParse('${json['reviews_count']}') ?? 0,
       sessionPrice: double.tryParse('${json['session_price']}') ?? 0,
       isAvailable: json['is_available'] == true || json['is_available'] == 1,
-      clinicLocation: json['clinic_location'] ?? '', // اتأكد من الاسم الحقيقي
+      clinicLocation: json['clinic_location'] ?? '',
       slots: (json['slots'] as List? ?? [])
           .map((e) => AppointmentModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -61,7 +61,7 @@ class DoctorModel {
     'reviews_count': reviewsCount,
     'session_price': sessionPrice,
     'is_available': isAvailable,
-    'clinic_location': clinicLocation, // نفس المفتاح اللي في fromJson
+    'clinic_location': clinicLocation,
     'slots': slots.map((e) => e.toJson()).toList(),
     'booking_types': bookingTypes.map((e) => e.value).toList(),
   };

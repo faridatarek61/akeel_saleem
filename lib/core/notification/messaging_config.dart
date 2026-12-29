@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:akel_saleem/main.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:dio/dio.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -244,7 +245,7 @@ Future<void> sendNotification({
 void handleNotification(BuildContext context, Map<String, dynamic> data) {
   final chatId = data['chatId'] as String?;
   final otherUid = data['otherUid'] as String?;
-  final otherName = data['otherName'] as String? ?? 'محادثة';
+  final otherName = data['otherName'] as String? ?? 'chat'.tr();
   final otherFcmToken = data['otherFcmToken'] as String?;
 
   final myUid = FirebaseAuth.instance.currentUser?.uid;

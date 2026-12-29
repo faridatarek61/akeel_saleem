@@ -11,7 +11,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class TopDoctorsSection extends StatelessWidget {
   final int? limit;
 
-  const TopDoctorsSection({super.key, this.limit = 3});
+  const TopDoctorsSection({super.key, this.limit = 4});
 
   @override
   Widget build(BuildContext context) {

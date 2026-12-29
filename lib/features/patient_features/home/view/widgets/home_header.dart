@@ -1,5 +1,5 @@
 import 'package:akel_saleem/features/patient_features/home/view/widgets/search_bar.dart';
-import 'package:akel_saleem/utils/image_assets_manager.dart';
+import 'package:akel_saleem/features/doctor_features/home_doctor/view/widgets/upcomming_alert.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
 import 'package:flutter/material.dart';
 
@@ -26,6 +26,8 @@ class HomeHeader extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height:5),
+
+              SearchBarWidget(),
               const UpCommingAlert(),
             ],
           ),

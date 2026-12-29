@@ -8,7 +8,6 @@ import 'package:akel_saleem/features/shared_features/auth/shared_model/user_mode
 import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
 
-/// Mock implementation of [ProfileService] for testing the profile screen without an API.
 @Injectable(as: ProfileService, env: [AppDataEnv.mock])
 class ProfileMockService implements ProfileService {
   final PatientMockDataSource _data;

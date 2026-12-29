@@ -1,7 +1,5 @@
-import 'package:akel_saleem/features/patient_features/my_bookings/model/appointment_model.dart';
 import 'package:akel_saleem/features/patient_features/booking/model/booking_model.dart';
 import 'package:akel_saleem/features/patient_features/doctor_details/model/date_model.dart';
-import 'package:akel_saleem/features/patient_features/home/model/doctor_model.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/view_model/cubit/appointment_cubit.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_status_badge.dart';
 import 'package:akel_saleem/utils/routes/app_routes.dart';
@@ -9,6 +7,7 @@ import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 class AppointmentCard extends StatelessWidget {
   final BookingModel appointment;
 
@@ -18,7 +17,6 @@ class AppointmentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final start = appointment.startDateTime;
     final slot = appointment.firstSlot;
-
 
     final dateText = (start != null && slot != null)
         ? '${start.fullLabel(context)} - ${formatSlotTime(context, slot.startTime)}'

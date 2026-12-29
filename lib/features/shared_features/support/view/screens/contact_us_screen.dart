@@ -1,47 +1,45 @@
 import 'package:akel_saleem/features/shared_features/support/view/widgets/info_shared_widgets.dart';
 import 'package:akel_saleem/features/shared_features/support/view/widgets/info_text_card.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
+import 'package:easy_localization/easy_localization.dart' hide TextDirection;
 import 'package:flutter/material.dart';
 
 class ContactUsScreen extends StatelessWidget {
   const ContactUsScreen({super.key});
 
-  static const String _desc =
-      'تطبيق عقل سليم وجهتك الأولى للرعاية الصحية النفسية، تربطك بأفضل '
-      'المتخصصين في مجال الصحة النفسية بطريقة سهلة وآمنة.';
-
   @override
   Widget build(BuildContext context) {
+    final desc = context.tr('aboutAppDesc');
     return InfoPageScaffold(
-      title: 'تواصل معنا',
+      title: context.tr('profile.contact_us'),
       body: Column(
         children: [
           AccentCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'خدمة العملاء',
-                  style: TextStyle(
+                  context.tr('customerService'),
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: ColorManager.black1A,
                   ),
                 ),
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 _ContactRow(
                   icon: Icons.email_outlined,
-                  label: 'البريد الإلكتروني',
+                  label: context.tr('email'),
                   value: 'akl.salim@gmail.com',
                 ),
                 _ContactRow(
                   icon: Icons.phone_outlined,
-                  label: 'رقم الجوال',
+                  label: context.tr('mobileNumber'),
                   value: '+966854789215',
                 ),
                 _ContactRow(
                   icon: Icons.chat_outlined,
-                  label: 'الواتساب',
+                  label: context.tr('whatsapp'),
                   value: '+9654781254369',
                   isLast: true,
                 ),
@@ -49,9 +47,9 @@ class ContactUsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          const InfoTextCard(text: _desc),
+          InfoTextCard(text: desc),
           const SizedBox(height: 12),
-          const InfoTextCard(text: _desc),
+          InfoTextCard(text: desc),
           const SizedBox(height: 28),
           const SocialMediaSection(),
         ],

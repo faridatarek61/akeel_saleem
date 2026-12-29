@@ -4,12 +4,12 @@ import 'package:akel_saleem/features/doctor_features/home_doctor/view_model/cubi
 import 'package:akel_saleem/features/doctor_features/patients_bookings/view/widgets/patient_booking_card.dart';
 import 'package:akel_saleem/features/doctor_features/patients_bookings/view_model/cubit/patients_booking_cubit.dart';
 import 'package:akel_saleem/features/patient_features/booking/model/booking_model.dart';
+import 'package:akel_saleem/features/patient_features/booking_details/view/screens/booking_details_screen.dart';
 import 'package:akel_saleem/features/patient_features/doctor_details/model/date_model.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/model/booking_type.dart';
 import 'package:akel_saleem/utils/constants/enum_appointment_status.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_button.dart';
 import 'package:akel_saleem/utils/custom_widgets/white_section_card.dart';
-import 'package:akel_saleem/utils/routes/app_routes.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -22,22 +22,30 @@ class AppointmentPatientCard extends StatelessWidget {
   const AppointmentPatientCard({super.key, required this.appointment});
 
   String get _statusLabel => switch (appointment.displayStatus) {
-        AppointmentStatus.inProgress => 'statusInProgress'.tr(),
-        AppointmentStatus.startingSoon => 'startingSoonLabel'.tr(),
-        AppointmentStatus.upcoming => 'upcomingAppointmentLabel'.tr(),
-        AppointmentStatus.completed => 'statusCompleted'.tr(),
-        AppointmentStatus.cancelled => 'statusCancelled'.tr(),
-        AppointmentStatus.noShow => 'statusNoShow'.tr(),
-      };
+    AppointmentStatus.inProgress => 'statusInProgress'.tr(),
+    AppointmentStatus.startingSoon => 'startingSoonLabel'.tr(),
+    AppointmentStatus.upcoming => 'upcomingAppointmentLabel'.tr(),
+    AppointmentStatus.completed => 'statusCompleted'.tr(),
+    AppointmentStatus.cancelled => 'statusCancelled'.tr(),
+    AppointmentStatus.noShow => 'statusNoShow'.tr(),
+  };
 
   Future<void> _openDetails(BuildContext context) async {
-    final deleted = await Navigator.pushNamed(
+    final cubit = context.read<PatientsBookingCubit>();
+
+    await Navigator.push(
       context,
-      AppRoutes.bookingDetailsScreen,
-      arguments: appointment.id,
+      MaterialPageRoute(
+        builder: (_) => BlocProvider.value(
+          value: cubit,
+          child: BookingDetailsScreen(patientAppointment: appointment),
+        ),
+      ),
     );
-    if (deleted == true && context.mounted) {
-      context.read<PatientsBookingCubit>().getDoctorAppointments();
+
+    // تحديث القائمة بعد الرجوع
+    if (context.mounted) {
+      cubit.getDoctorAppointments();
       try {
         context.read<HomeDoctorCubit>().getDoctorHomeData();
       } catch (_) {}
@@ -137,9 +145,9 @@ class AppointmentPatientCard extends StatelessWidget {
                       return CustomButton(
                         onPressed: isEnabled
                             ? () => handleDoctorConsultationTap(
-                                  context,
-                                  appointment,
-                                )
+                          context,
+                          appointment,
+                        )
                             : null,
                         text: isInProgress
                             ? context.tr('endSession')
@@ -147,8 +155,8 @@ class AppointmentPatientCard extends StatelessWidget {
                         color: isInProgress
                             ? ColorManager.red
                             : (isStartingSoon
-                                ? ColorManager.primary.withValues(alpha: 0.8)
-                                : null),
+                            ? ColorManager.primary.withValues(alpha: 0.8)
+                            : null),
                         fontColor: ColorManager.whiteFF,
                       );
                     },

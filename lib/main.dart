@@ -69,7 +69,7 @@ class MyApp extends StatelessWidget {
         supportedLocales: context.supportedLocales,
         localizationsDelegates: context.localizationDelegates,
         onGenerateRoute: manageRoutes,
-        initialRoute: AppRoutes.bottomNavDoctorScreen
+        initialRoute: AppRoutes.LoginScreen
         ,
 
 

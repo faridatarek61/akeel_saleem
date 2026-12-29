@@ -1,4 +1,5 @@
 import 'package:akel_saleem/core/hive_storage/hive_token.dart';
+import 'package:akel_saleem/core/notification/firebase_notifications/fcm_interceptor.dart' ;
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:injectable/injectable.dart';
@@ -29,6 +30,7 @@ class DioClient {
           }
 
           handler.next(e);
+          dio.interceptors.add(FcmInterceptor());
         },
       ),
     );

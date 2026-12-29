@@ -8,8 +8,8 @@ import 'package:akel_saleem/features/doctor_features/home_doctor/view_model/cubi
 import 'package:akel_saleem/features/doctor_features/patients_bookings/view_model/cubit/patients_booking_cubit.dart';
 import 'package:akel_saleem/features/patient_features/home/view/widgets/home_header.dart';
 import 'package:akel_saleem/features/shared_features/bottom_nav/view/screen/bottom_nav_screen.dart';
+import 'package:akel_saleem/features/shared_features/notification/view/widgets/notification_bell_button.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_back_ground.dart';
-import 'package:akel_saleem/utils/custom_widgets/glass_container.dart';
 import 'package:akel_saleem/utils/custom_widgets/title_section_custom.dart';
 import 'package:akel_saleem/utils/routes/app_routes.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
@@ -113,19 +113,10 @@ class HomeDoctorScreen extends StatelessWidget {
                 );
               },
             ),
-            actions: [
+            actions: const [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: GlassContainer(
-                  width: 48,
-                  height: 48,
-                  borderRadius: 24,
-                  child: const Icon(
-                    Icons.notifications_none,
-                    color: ColorManager.whiteFF,
-                    size: 30,
-                  ),
-                ),
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: NotificationBellButton(),
               ),
             ],
           ),

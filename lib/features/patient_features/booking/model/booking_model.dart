@@ -38,6 +38,7 @@ class BookingModel {
   BookingModel copyWith({
     String? doctorName,
     String? doctorImage,
+    String? specialty,
     String? bookingType,
     String? paymentMethod,
     AppointmentStatus? status,
@@ -51,7 +52,7 @@ class BookingModel {
       doctorId: doctorId,
       doctorName: doctorName ?? this.doctorName,
       doctorImage: doctorImage ?? this.doctorImage,
-      specialty: specialty,
+      specialty: specialty ?? this.specialty,
       sessionPrice: sessionPrice,
       clinicLocation: clinicLocation,
       bookingType: bookingType ?? this.bookingType,

@@ -29,24 +29,28 @@ class UpcomingPatientsAppointment extends StatelessWidget {
 
         if (state is! PatientsBookingSuccess) return const SizedBox.shrink();
 
-        final now = DateTime.now();
-
-        final upcoming = state.appointments.where((b) {
-          final slot = b.firstSlot;
-          if (slot == null) return false;
-
-          if (b.status != AppointmentStatus.upcoming) return false;
-
-          final start = slot.startDateTime;
-          final end = slot.endDateTime ?? start;
-
-          return start != null && end != null && end.isAfter(now);
+        final activeOrSoon = state.appointments.where((b) {
+          final status = b.displayStatus;
+          return status == AppointmentStatus.inProgress ||
+              status == AppointmentStatus.startingSoon;
         }).toList()
-          ..sort((a, b) => a.startDateTime!.compareTo(b.startDateTime!));
+          ..sort((a, b) {
+            final aInProgress = a.displayStatus == AppointmentStatus.inProgress;
+            final bInProgress = b.displayStatus == AppointmentStatus.inProgress;
+            if (aInProgress != bInProgress) {
+              return aInProgress ? -1 : 1;
+            }
+            final aTime = a.startDateTime;
+            final bTime = b.startDateTime;
+            if (aTime == null && bTime == null) return 0;
+            if (aTime == null) return 1;
+            if (bTime == null) return -1;
+            return aTime.compareTo(bTime);
+          });
 
-        if (upcoming.isEmpty) return const SizedBox.shrink();
+        if (activeOrSoon.isEmpty) return const SizedBox.shrink();
 
-        return AppointmentPatientCard(appointment: upcoming.first);
+        return AppointmentPatientCard(appointment: activeOrSoon.first);
       },
     );
   }

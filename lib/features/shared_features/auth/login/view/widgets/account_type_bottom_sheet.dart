@@ -1,10 +1,13 @@
+import 'package:akel_saleem/core/data/injectable/injectable.dart';
 import 'package:akel_saleem/features/doctor_features/auth/register/view/screens/register_screen.dart';
 import 'package:akel_saleem/features/patient_features/auth/create_account/view/screens/create_account_screen.dart';
+import 'package:akel_saleem/features/patient_features/auth/create_account/view_model/cubit/create_account_cubit.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_bottom_sheet.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 
 enum AccountType { patient, doctor }
@@ -28,7 +31,10 @@ Future<void> showAccountTypeBottomSheet(BuildContext context) async {
   Navigator.of(context).push(
     MaterialPageRoute(
       builder: (_) => switch (type) {
-        AccountType.patient => const CreateAccountScreen(),
+        AccountType.patient => BlocProvider(
+          create: (_) => getIt<CreateAccountCubit>(),
+          child: const CreateAccountScreen(),
+        ),
         AccountType.doctor => const DoctorRegisterScreen(),
       },
     ),

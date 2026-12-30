@@ -1,5 +1,6 @@
 import 'package:akel_saleem/features/patient_features/booking/model/booking_model.dart';
 import 'package:akel_saleem/features/patient_features/doctor_details/model/date_model.dart';
+import 'package:akel_saleem/features/patient_features/home/view_model/cubit/home_cubit/home_cubit.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/view_model/cubit/appointment_cubit.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_status_badge.dart';
 import 'package:akel_saleem/utils/routes/app_routes.dart';
@@ -30,7 +31,12 @@ class AppointmentCard extends StatelessWidget {
           arguments: appointment.id,
         );
         if (deleted == true && context.mounted) {
-          context.read<AppointmentCubit>().getAppointments();
+          try {
+            context.read<HomeCubit>().getHomeData();
+          } catch (_) {}
+          try {
+            context.read<AppointmentCubit>().getAppointments();
+          } catch (_) {}
         }
       },
       child: Container(
@@ -52,7 +58,12 @@ class AppointmentCard extends StatelessWidget {
               children: [
                 CircleAvatar(
                   radius: 28,
-                  backgroundImage: NetworkImage(appointment.doctorImage),
+                  backgroundImage: appointment.doctorImage.isNotEmpty
+                      ? NetworkImage(appointment.doctorImage)
+                      : null,
+                  child: appointment.doctorImage.isEmpty
+                      ? const Icon(Icons.person)
+                      : null,
                 ),
                 const SizedBox(width: 12),
                 Expanded(

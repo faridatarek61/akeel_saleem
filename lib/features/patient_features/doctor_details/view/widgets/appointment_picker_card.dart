@@ -1,3 +1,4 @@
+import 'package:akel_saleem/core/hanell_error/failure_view.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/model/appointment_model.dart';
 import 'package:akel_saleem/features/patient_features/doctor_details/model/date_model.dart';
 import 'package:akel_saleem/utils/custom_widgets/white_section_card.dart';
@@ -21,7 +22,10 @@ class AppointmentPicker extends StatelessWidget {
         buildWhen: (p, c) =>
             p.doctor != c.doctor ||
             p.selectedDate != c.selectedDate ||
-            p.selectedSlot != c.selectedSlot,
+            p.selectedSlot != c.selectedSlot ||
+            p.slotsStatus != c.slotsStatus ||
+            p.slots != c.slots ||
+            p.slotsFailure != c.slotsFailure,
         builder: (context, state) {
           final date = state.selectedDate;
 
@@ -99,9 +103,10 @@ class _DaysRow extends StatelessWidget {
         separatorBuilder: (_, __) => const SizedBox(width: 12),
         itemBuilder: (context, i) {
           final day = days[i];
+          final enabled = slots.isEmpty || available.contains(day.apiDate);
           return _DayCircle(
             day: day,
-            enabled: available.contains(day.apiDate),
+            enabled: enabled,
             onTap: () => context.read<DoctorDetailsCubit>().selectDate(day),
           );
         },
@@ -166,6 +171,21 @@ class _SlotsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (state.slotsStatus == SlotsStatus.loading) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: 20),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (state.slotsStatus == SlotsStatus.failure && state.slotsFailure != null) {
+      return FailureView(
+        failure: state.slotsFailure!,
+        onRetry: () =>
+            context.read<DoctorDetailsCubit>().fetchSlotsForSelectedDate(),
+      );
+    }
+
     final slots = state.slotsOfSelectedDate;
 
     if (slots.isEmpty) {
@@ -192,8 +212,8 @@ class _SlotsGrid extends StatelessWidget {
           text:
               '${formatSlotTime(context, slot.startTime)} - '
               '${formatSlotTime(context, slot.endTime)}',
-          booked: slot.isBooked,
-          selected: state.selectedSlot?.id == slot.id,
+          booked: state.isSlotBooked(slot),
+          selected: state.selectedSlot?.isSameSlot(slot) ?? false,
           onTap: () => context.read<DoctorDetailsCubit>().selectSlot(slot),
         );
       },

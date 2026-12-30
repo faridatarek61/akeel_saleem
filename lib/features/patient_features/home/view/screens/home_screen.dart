@@ -1,9 +1,7 @@
-import 'package:akel_saleem/core/data/injectable/injectable.dart';
-import 'package:akel_saleem/features/doctor_features/home_doctor/view/widgets/home_info_card.dart';
 import 'package:akel_saleem/features/patient_features/home/view/screens/top_doctors_section.dart';
 import 'package:akel_saleem/features/patient_features/home/view/widgets/home_header.dart';
 import 'package:akel_saleem/features/patient_features/home/view/screens/upComing_appointment.dart';
-import 'package:akel_saleem/features/patient_features/my_bookings/view_model/cubit/appointment_cubit.dart';
+import 'package:akel_saleem/features/patient_features/home/view_model/cubit/home_cubit/home_cubit.dart';
 import 'package:akel_saleem/features/shared_features/bottom_nav/view/screen/bottom_nav_screen.dart';
 import 'package:akel_saleem/features/shared_features/notification/view/widgets/notification_bell_button.dart';
 import 'package:akel_saleem/utils/custom_widgets/title_section_custom.dart';
@@ -55,19 +53,22 @@ class HomeScreen extends StatelessWidget {
         children: [
           const HomeHeader(),
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                const UpcomingAppointmentCard(),
-                const SizedBox(height: 20),
-                SectionTitleCustom(
-                  title: context.tr('topDoctors'),
-                  onAction: () =>
-                      MainNavigationScreen.maybeOf(context)?.goTo(1),
-                ),
-                const SizedBox(height: 10),
-                TopDoctorsSection(),
-              ],
+            child: RefreshIndicator(
+              onRefresh: () => context.read<HomeCubit>().getHomeData(),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  const UpcomingAppointmentCard(),
+                  const SizedBox(height: 20),
+                  SectionTitleCustom(
+                    title: context.tr('topDoctors'),
+                    onAction: () =>
+                        MainNavigationScreen.maybeOf(context)?.goTo(1),
+                  ),
+                  const SizedBox(height: 10),
+                  const TopDoctorsSection(),
+                ],
+              ),
             ),
           ),
         ],

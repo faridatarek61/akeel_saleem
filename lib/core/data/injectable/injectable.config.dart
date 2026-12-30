@@ -62,6 +62,8 @@ import 'package:akel_saleem/features/patient_features/doctor_details/view_model/
     as _i46;
 import 'package:akel_saleem/features/patient_features/edit_appointment/view_model/cubit/edit_appointment_cubit.dart'
     as _i369;
+import 'package:akel_saleem/features/patient_features/home/view_model/cubit/home_cubit/home_cubit.dart'
+    as _i401;
 import 'package:akel_saleem/features/patient_features/home/view_model/cubit/top_doctors_cubit/top_doctor_cubit.dart'
     as _i870;
 import 'package:akel_saleem/features/patient_features/home/view_model/service/home_service.dart'
@@ -322,6 +324,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i467.PatientsBookingCubit>(
       () => _i467.PatientsBookingCubit(gh<_i749.PatientsBookingService>()),
     );
+    gh.factory<_i401.HomeCubit>(() => _i401.HomeCubit(gh<_i102.HomeService>()));
     gh.factory<_i870.TopDoctorsCubit>(
       () => _i870.TopDoctorsCubit(gh<_i102.HomeService>()),
     );

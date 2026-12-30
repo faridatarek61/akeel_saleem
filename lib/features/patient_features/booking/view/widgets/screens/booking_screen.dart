@@ -3,6 +3,7 @@ import 'package:akel_saleem/features/patient_features/my_bookings/model/appointm
 import 'package:akel_saleem/features/patient_features/my_bookings/model/booking_type.dart';
 import 'package:akel_saleem/features/patient_features/booking/model/payment_option.dart';
 import 'package:akel_saleem/features/patient_features/booking/view/widgets/booking_summery_details.dart';
+import 'package:akel_saleem/features/patient_features/booking/view/widgets/consultation_reason_card.dart';
 import 'package:akel_saleem/features/patient_features/booking/view/widgets/discount_card.dart';
 import 'package:akel_saleem/features/patient_features/booking/view/widgets/payment_methods_card.dart';
 import 'package:akel_saleem/features/patient_features/booking/view_model/cubit/booking_cubit.dart';
@@ -10,6 +11,7 @@ import 'package:akel_saleem/features/patient_features/booking/view_model/cubit/b
 import 'package:akel_saleem/features/patient_features/home/model/doctor_model.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_back_ground.dart';
 import 'package:akel_saleem/utils/custom_widgets/custom_button.dart';
+import 'package:akel_saleem/utils/routes/app_routes.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -35,11 +37,13 @@ class BookingScreen extends StatefulWidget {
 }
 
 class _BookingScreenState extends State<BookingScreen> {
+  final _reasonController = TextEditingController();
   final _couponController = TextEditingController();
   final _selectedPayment = ValueNotifier<PaymentOption?>(null);
 
   @override
   void dispose() {
+    _reasonController.dispose();
     _couponController.dispose();
     _selectedPayment.dispose();
     super.dispose();
@@ -62,15 +66,18 @@ class _BookingScreenState extends State<BookingScreen> {
       return;
     }
 
+    final startsAt = widget.slot.startsAt ??
+        '${DateFormat('yyyy-MM-dd').format(widget.date)}T${widget.slot.startTime}:00';
+    final couponCode = _couponController.text.trim();
+    final reason = _reasonController.text.trim();
+
     context.read<BookingCubit>().booking(
-      doctorId: widget.doctor.id,
-      doctorName: widget.doctor.name,
-      sessionPrice: widget.doctor.sessionPrice,
-      slotId: widget.slot.id,
-      date: DateFormat('yyyy-MM-dd').format(widget.date),      slot: '${widget.slot.startTime} - ${widget.slot.endTime}',
-      bookingType: widget.bookingType.value,
-      paymentMethod: payment.id == 'cash' ? 'cash' : 'visa',
-    );
+          doctorId: widget.doctor.id,
+          startsAt: startsAt,
+          visitType: widget.bookingType.value,
+          couponCode: couponCode.isEmpty ? null : couponCode,
+          reason: reason.isEmpty ? null : reason,
+        );
   }
 
   @override
@@ -91,13 +98,24 @@ class _BookingScreenState extends State<BookingScreen> {
         listener: (context, state) {
           if (state is BookingSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(context.tr('bookingSuccess'))),
+              SnackBar(
+                backgroundColor: Colors.green,
+                content: Text(context.tr('bookingSuccess')),
+              ),
+            );
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              AppRoutes.bottomNavPatientScreen,
+              (route) => false,
             );
           }
 
           if (state is BookingError) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(context.tr('bookingError'))),
+              SnackBar(
+                backgroundColor: Colors.red,
+                content: Text(state.failure.message),
+              ),
             );
           }
         },
@@ -126,6 +144,10 @@ class _BookingScreenState extends State<BookingScreen> {
                         date: widget.date,
                         slot: widget.slot,
                         bookingType: widget.bookingType,
+                      ),
+                      const SizedBox(height: 12),
+                      ConsultationReasonCard(
+                        controller: _reasonController,
                       ),
                       const SizedBox(height: 12),
                       DiscountCodeCard(

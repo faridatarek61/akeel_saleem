@@ -11,13 +11,10 @@ import 'package:injectable/injectable.dart';
 abstract class BookingService {
   Future<Either<Failure, ApiResponse<BookingModel>>> book({
     required int doctorId,
-    required String doctorName,
-    required double sessionPrice,
-    required int slotId,
-    required String date,
-    required String slot,
-    required String bookingType,
-    required String paymentMethod,
+    required String startsAt,
+    required String visitType,
+    String? couponCode,
+    String? reason,
   });
 
 
@@ -41,32 +38,26 @@ class BookingApiService implements BookingService {
   @override
   Future<Either<Failure, ApiResponse<BookingModel>>> book({
     required int doctorId,
-    required String doctorName,
-    required double sessionPrice,
-    required int slotId,
-    required String date,
-    required String slot,
-    required String bookingType,
-    required String paymentMethod,
+    required String startsAt,
+    required String visitType,
+    String? couponCode,
+    String? reason,
   }) =>
       handleFailure(() async {
         final res = await dioClient.postData(
           url: ConstantApi.booking,
           data: {
             'doctor_id': doctorId,
-            'doctor_name': doctorName,
-            'session_price': sessionPrice,
-            'slot_id': slotId,
-            'date': date,
-            'slot': slot,
-            'booking_type': bookingType,
-            'payment_method': paymentMethod,
+            'starts_at': startsAt,
+            'visit_type': visitType,
+            'coupon_code': couponCode,
+            'reason': reason,
           },
         );
 
         return ApiResponse<BookingModel>.fromJson(
           res.data,
-              (json) => BookingModel.fromJson(json),
+          (json) => BookingModel.fromJson(json as Map<String, dynamic>),
         );
       });
 

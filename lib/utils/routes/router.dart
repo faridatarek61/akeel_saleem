@@ -17,11 +17,11 @@ import 'package:akel_saleem/features/patient_features/doctor_details/view_model/
 import 'package:akel_saleem/features/patient_features/edit_appointment/view_model/cubit/edit_appointment_cubit.dart';
 
 import 'package:akel_saleem/features/patient_features/home/view/screens/home_screen.dart';
+import 'package:akel_saleem/features/patient_features/home/view_model/cubit/home_cubit/home_cubit.dart';
 import 'package:akel_saleem/features/patient_features/medical_prescriptions/view/screens/medical_prescriptions_screen.dart';
 import 'package:akel_saleem/features/patient_features/medical_prescriptions/view_model/cubit/medical_prescription_cubit.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/view/screens/my_bookings_screen.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/view_model/cubit/appointment_cubit.dart';
-import 'package:akel_saleem/features/patient_features/home/view_model/cubit/top_doctors_cubit/top_doctor_cubit.dart';
 import 'package:akel_saleem/features/patient_features/patient_nav_bar/view/screens/patient_nav_bar_screen.dart';
 import 'package:akel_saleem/features/patient_features/patient_profile/view/screens/profile_screen.dart';
 import 'package:akel_saleem/features/patient_features/prescription_details/view/screens/prescription_details_screeen.dart';
@@ -136,12 +136,11 @@ Route manageRoutes(RouteSettings settings) {
           builder: (context) => MultiBlocProvider(
             providers: [
               BlocProvider(
-                create: (context) => getIt<AppointmentCubit>()
-                  ..getAppointments(),
+                create: (context) => getIt<HomeCubit>()..getHomeData(),
               ),
               BlocProvider(
-                create: (context) => getIt<TopDoctorsCubit>()
-                  ..getTopDoctors(),
+                create: (context) => getIt<AppointmentCubit>()
+                  ..getAppointments(),
               ),
             ],
             child: const PatientNavigation(),
@@ -174,7 +173,10 @@ Route manageRoutes(RouteSettings settings) {
       );
     case AppRoutes.HomeScreen:
       return MaterialPageRoute(
-          builder: (context) => const HomeScreen());
+          builder: (context) => BlocProvider(
+                create: (_) => getIt<HomeCubit>()..getHomeData(),
+                child: const HomeScreen(),
+              ));
 
 
     case AppRoutes.CreateAccountScreen:

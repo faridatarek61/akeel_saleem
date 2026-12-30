@@ -14,30 +14,24 @@ class BookingCubit extends Cubit<BookingStates> {
 
   Future<void> booking({
     required int doctorId,
-    required String doctorName,
-    required double sessionPrice,
-    required int slotId,
-    required String date,
-    required String slot,
-    required String bookingType,
-    required String paymentMethod,
+    required String startsAt,
+    required String visitType,
+    String? couponCode,
+    String? reason,
   }) async {
     safeEmit(BookingLoading());
 
     final result = await bookingService.book(
       doctorId: doctorId,
-      doctorName: doctorName,
-      sessionPrice: sessionPrice,
-      slotId: slotId,
-      date: date,
-      slot: slot,
-      bookingType: bookingType,
-      paymentMethod: paymentMethod,
+      startsAt: startsAt,
+      visitType: visitType,
+      couponCode: couponCode,
+      reason: reason,
     );
 
     result.fold(
-          (failure) => safeEmit(BookingError(failure)),
-          (response) => safeEmit(BookingSuccess(response)),
+      (failure) => safeEmit(BookingError(failure)),
+      (response) => safeEmit(BookingSuccess(response)),
     );
   }
 }

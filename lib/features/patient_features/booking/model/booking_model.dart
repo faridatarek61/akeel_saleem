@@ -66,24 +66,51 @@ class BookingModel {
   }
 
   factory BookingModel.fromJson(Map<String, dynamic> json) {
-    return BookingModel(
-      clinicLocation: json['clinic_location'] ?? '',
-      id: int.tryParse('${json['id']}') ?? 0,
-      doctorId: int.tryParse('${json['doctor_id']}') ?? 0,
-      doctorName: json['doctor_name'] ?? json['name'] ?? '',
-      doctorImage: json['doctor_image'] ?? json['image'] ?? '',
-      specialty: json['specialty'] ?? '',
-      sessionPrice: double.tryParse('${json['session_price']}') ?? 0,
-      bookingType: json['booking_type'] ?? '',
-      paymentMethod: json['payment_method'] ?? '',
-      status: AppointmentStatus.fromValue(json['status']),
-      slots: (json['slots'] as List? ?? [])
-          .map((e) => AppointmentModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+    final doctor = json['doctor'] is Map<String, dynamic>
+        ? json['doctor'] as Map<String, dynamic>
+        : null;
+    final rawSpecialty = json['specialty'] ?? doctor?['specialty'];
+    final specialtyTitle = rawSpecialty is Map
+        ? rawSpecialty['title']?.toString() ?? ''
+        : rawSpecialty?.toString() ?? '';
 
+    final rawSlots = (json['slots'] as List? ?? [])
+        .whereType<Map<String, dynamic>>()
+        .map(AppointmentModel.fromJson)
+        .toList();
+
+    final slots = rawSlots.isNotEmpty
+        ? rawSlots
+        : (json['date'] != null
+            ? [AppointmentModel.fromJson(json)]
+            : <AppointmentModel>[]);
+
+    return BookingModel(
+      clinicLocation: json['clinic_location']?.toString() ?? '',
+      id: int.tryParse('${json['id']}') ?? 0,
+      doctorId: int.tryParse('${json['doctor_id'] ?? doctor?['id']}') ?? 0,
+      doctorName: (json['doctor_name'] ?? doctor?['name'] ?? json['name'])
+              ?.toString() ??
+          '',
+      doctorImage: (json['doctor_image'] ??
+                  doctor?['photo'] ??
+                  doctor?['image'] ??
+                  json['photo'] ??
+                  json['image'])
+              ?.toString() ??
+          '',
+      specialty: specialtyTitle,
+      sessionPrice: double.tryParse(
+            '${json['session_price'] ?? json['price'] ?? doctor?['price']}',
+          ) ??
+          0,
+      bookingType: json['booking_type']?.toString() ?? '',
+      paymentMethod: json['payment_method']?.toString() ?? '',
+      status: AppointmentStatus.fromValue(json['status']),
+      slots: slots,
       patientId: int.tryParse('${json['patient_id']}') ?? 0,
-      patientName: json['patient_name'] ?? '',
-      patientImage: json['patient_image'] ?? '',
+      patientName: json['patient_name']?.toString() ?? '',
+      patientImage: json['patient_image']?.toString() ?? '',
     );
   }
 

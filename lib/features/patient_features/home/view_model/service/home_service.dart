@@ -5,11 +5,13 @@ import 'package:akel_saleem/core/hanell_error/faileur.dart';
 import 'package:akel_saleem/core/hanell_error/handel_failure.dart';
 import 'package:akel_saleem/features/patient_features/booking/model/booking_model.dart';
 import 'package:akel_saleem/features/patient_features/home/model/doctor_model.dart';
+import 'package:akel_saleem/features/patient_features/home/model/user_home_model.dart';
 import 'package:akel_saleem/utils/constants/constant_api.dart';
 import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
 
 abstract class HomeService {
+  Future<Either<Failure, ApiResponse<UserHomeModel>>> getHomeData();
   Future<Either<Failure, ApiResponse<List<DoctorModel>>>> getTopDoctors();
   Future<Either<Failure, ApiResponse<List<BookingModel>>>> getAppointments();
   Future<Either<Failure, ApiResponse<List<DoctorModel>>>> getAllDoctors(int page);
@@ -20,6 +22,16 @@ abstract class HomeService {
 class HomeApiService implements HomeService {
   final DioClient dioClient;
   HomeApiService(this.dioClient);
+
+  @override
+  Future<Either<Failure, ApiResponse<UserHomeModel>>> getHomeData() =>
+      handleFailure(() async {
+        final res = await dioClient.getData(url: ConstantApi.userHome);
+        return ApiResponse<UserHomeModel>.fromJson(
+          res.data,
+          (json) => UserHomeModel.fromJson(json as Map<String, dynamic>),
+        );
+      });
 
   @override
   Future<Either<Failure, ApiResponse<List<DoctorModel>>>> getTopDoctors() =>

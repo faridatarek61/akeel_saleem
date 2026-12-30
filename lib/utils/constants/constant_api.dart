@@ -8,13 +8,15 @@ class ConstantApi {
   static  const String createAccount="user/auth/register";
   static const String topDoctors="user/doctors?search=&specialty_id=&sort=top_rated&page=1";
   static const String allDoctors='/user/doctors';
-  static const String appointments="";
+  static const String userHome = 'user/home';
+  static const String appointments="user/appointments";
   static const String DoctorAppointments="";
   static const String doctorHome="";
   static const String doctorWorkingHours="";
   static String doctorDetails(int id) => 'user/doctors/$id';
-  static String booking ="";
-  static String bookingDetails(int id) => 'bookings/$id';
+  static String doctorSlots(int id) => 'user/doctors/$id/slots';
+  static String booking = "user/appointments";
+  static String bookingDetails(int id) => 'user/appointments/$id';
   static String cancelBooking(int id) => 'cancelbooking/$id';
   static String editAppointment(int id) => 'editbooking/$id';
   static String PrescriptionDetails(int id) => 'prescriptiondetails/$id';

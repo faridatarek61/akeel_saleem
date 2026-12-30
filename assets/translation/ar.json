@@ -328,5 +328,9 @@
   "confirmPassword": "تأكيد كلمة المرور",
   "enterConfirmPassword": "أعد إدخال كلمة المرور",
   "passwordMinLength": "كلمة المرور يجب أن تكون 6 أحرف على الأقل",
-  "passwordNotMatch": "كلمة المرور غير متطابقة"
+  "passwordNotMatch": "كلمة المرور غير متطابقة",
+  "consultationReason": "سبب الاستشارة أو الشكوى",
+  "consultationReasonHint": "اكتب سبب الاستشارة أو الأعراض التي تشعر بها...",
+  "bookingSuccess": "تم الحجز بنجاح",
+  "bookingError": "حدث خطأ أثناء الحجز"
 }

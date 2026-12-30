@@ -21,38 +21,31 @@ class BookingMockService implements BookingService {
   @override
   Future<Either<Failure, ApiResponse<BookingModel>>> book({
     required int doctorId,
-    required String doctorName,
-    required double sessionPrice,
-    required int slotId,
-    required String date,
-    required String slot,
-    required String bookingType,
-    required String paymentMethod,
+    required String startsAt,
+    required String visitType,
+    String? couponCode,
+    String? reason,
   }) async {
     await Future.delayed(const Duration(milliseconds: 350));
 
-    final times = slot.split(' - ');
     final doctor = _data.findDoctorById(doctorId);
 
     final booking = BookingModel(
       id: _data.nextBookingId(),
       doctorId: doctorId,
-      doctorName: doctorName,
+      doctorName: doctor?.name ?? '',
       doctorImage: doctor?.image ?? '',
       specialty: doctor?.specialty ?? '',
       clinicLocation: doctor?.clinicLocation ?? '',
-      sessionPrice: sessionPrice,
-      bookingType: bookingType,
-      paymentMethod: paymentMethod,
+      sessionPrice: doctor?.sessionPrice ?? 0,
+      bookingType: visitType,
+      paymentMethod: 'cash',
       status: AppointmentStatus.upcoming,
       slots: [
-        AppointmentModel(
-          id: slotId,
-          date: date,
-          startTime: times.first,
-          endTime: times.length > 1 ? times.last : '',
-          isBooked: true,
-        ),
+        AppointmentModel.fromJson({
+          'starts_at': startsAt,
+          'status': 'booked',
+        }),
       ],
     );
 

@@ -13,6 +13,7 @@ import 'package:akel_saleem/utils/routes/app_routes.dart';
 import 'package:akel_saleem/utils/style/app_text_style.dart';
 import 'package:akel_saleem/utils/style/color_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -54,6 +55,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
           if (token != null) {
             await TokenStorage.saveSession(token: token, user: data?.user);
+            if (kDebugMode) debugPrint('TOKEN: ${TokenStorage.token}');
+
           }
 
           if (!context.mounted) return;

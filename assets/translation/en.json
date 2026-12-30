@@ -324,5 +324,9 @@
   "confirmPassword": "Confirm Password",
   "enterConfirmPassword": "Re-enter password",
   "passwordMinLength": "Password must be at least 6 characters",
-  "passwordNotMatch": "Passwords do not match"
+  "passwordNotMatch": "Passwords do not match",
+  "consultationReason": "Consultation Reason / Complaint",
+  "consultationReasonHint": "Write the reason for your consultation or symptoms...",
+  "bookingSuccess": "Appointment booked successfully",
+  "bookingError": "An error occurred while booking"
 }

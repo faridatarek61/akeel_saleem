@@ -1,3 +1,5 @@
+
+
 import 'package:akel_saleem/core/bloc_observer.dart';
 import 'package:akel_saleem/core/data/injectable/injectable.dart';
 import 'package:akel_saleem/core/hive_storage/hive_token.dart';
@@ -10,6 +12,7 @@ import 'package:akel_saleem/utils/style/auto_scaler.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -33,6 +36,9 @@ Future<void> main() async {
   await EasyLocalization.ensureInitialized();
   await Hive.initFlutter();
   await TokenStorage.init();
+  if (kDebugMode) {
+    debugPrint('TOKEN: ${TokenStorage.token}');
+  }
 
   try {
     await MessagingConfig.initFirebaseMessaging();
@@ -69,7 +75,7 @@ class MyApp extends StatelessWidget {
         supportedLocales: context.supportedLocales,
         localizationsDelegates: context.localizationDelegates,
         onGenerateRoute: manageRoutes,
-        initialRoute: AppRoutes.LoginScreen
+        initialRoute: AppRoutes.LogosplashScreen
         ,
 
 

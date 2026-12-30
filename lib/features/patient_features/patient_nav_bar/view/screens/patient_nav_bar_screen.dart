@@ -1,6 +1,8 @@
 
+import 'package:akel_saleem/core/data/injectable/injectable.dart';
 import 'package:akel_saleem/features/patient_features/all_doctors/view/screens/all_doctors_screen.dart';
 import 'package:akel_saleem/features/patient_features/home/view/screens/home_screen.dart';
+import 'package:akel_saleem/features/patient_features/home/view_model/cubit/top_doctors_cubit/top_doctor_cubit.dart';
 import 'package:akel_saleem/features/patient_features/my_bookings/view/screens/my_bookings_screen.dart';
 import 'package:akel_saleem/features/patient_features/patient_profile/view/screens/profile_screen.dart';
 import 'package:akel_saleem/features/shared_features/bottom_nav/model/bottom_nav_item_model.dart';
@@ -8,6 +10,7 @@ import 'package:akel_saleem/features/shared_features/bottom_nav/view/screen/bott
 import 'package:akel_saleem/utils/image_assets_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 
 class PatientNavigation extends StatelessWidget {
@@ -27,7 +30,10 @@ class PatientNavigation extends StatelessWidget {
 
           title: context.tr('navDoctors'),
           image: ImageAssets.doctors_icon,
-          page: const AllDoctorsScreen(),
+          page: BlocProvider(
+            create: (_) => getIt<TopDoctorsCubit>()..getAllDoctors(),
+            child: const AllDoctorsScreen(),
+          ),
         ),
         BottomNavItem(
           activeImage:ImageAssets.Sel_Mybookings_icon ,

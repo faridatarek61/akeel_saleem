@@ -12,6 +12,9 @@ import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
 
 abstract class AuthService {
+  Future<Either<Failure, ApiResponse<dynamic>>> verifyAccount(
+      AuthParameter parameterData,
+      );
   Future<Either<Failure, ApiResponse<LoginData>>> login(
     AuthParameter parameterData,
   );
@@ -38,6 +41,22 @@ abstract class AuthService {
 class AuthApiService implements AuthService {
   final DioClient dioClient;
   AuthApiService(this.dioClient);
+
+
+  @override
+  Future<Either<Failure, ApiResponse<dynamic>>> verifyAccount(
+      AuthParameter parameterData,
+      ) =>
+      handleFailure(() async {
+        final res = await dioClient.postData(
+          url: ConstantApi.verifyAccount,
+          data: parameterData.toFormData(),
+        );
+        return ApiResponse<dynamic>.fromJson(
+          res.data,
+              (json) => json,
+        );
+      });
 
   @override
   Future<Either<Failure, ApiResponse<LoginData>>> login(
@@ -75,7 +94,7 @@ class AuthApiService implements AuthService {
   ) =>
       handleFailure(() async {
         final res = await dioClient.postData(
-          url: ConstantApi.checkCode,
+          url: ConstantApi.checkCodeUser,
           data: parameterData.toFormData(),
         );
         return ApiResponse<UserModel>.fromJson(

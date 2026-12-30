@@ -416,7 +416,7 @@ class PatientMockDataSource {
       specialty: doctor.specialty,
       image: doctor.image,
       clinicLocation: doctor.clinicLocation,
-      about: doctor.about,
+      bio: doctor.bio,
       rating: doctor.rating,
       reviewsCount: doctor.reviewsCount,
       sessionPrice: doctor.sessionPrice,
@@ -492,7 +492,7 @@ class PatientMockDataSource {
         specialty: _specialties[index],
         image: MockData.image(category: 'people'),
         clinicLocation: MockData.address(locale: MockLocale.ar),
-        about: MockData.ensure(
+        bio: MockData.ensure(
           MockData.description(sentences: 3, locale: MockLocale.ar),
               () => 'خبرة واسعة في التشخيص والعلاج النفسي لمختلف الفئات العمرية.',
         ),

@@ -46,6 +46,8 @@ import 'package:akel_saleem/features/patient_features/assesments/view_model/serv
     as _i343;
 import 'package:akel_saleem/features/patient_features/auth/create_account/view_model/cubit/create_account_cubit.dart'
     as _i319;
+import 'package:akel_saleem/features/patient_features/auth/create_account/view_model/cubit/otp_account_cubit.dart'
+    as _i309;
 import 'package:akel_saleem/features/patient_features/auth/edit_profile/view_model/cubit/edit_profile_cubit.dart'
     as _i254;
 import 'package:akel_saleem/features/patient_features/booking/view_model/cubit/booking_cubit.dart'
@@ -82,8 +84,6 @@ import 'package:akel_saleem/features/patient_features/mock_data/doctor_register_
     as _i652;
 import 'package:akel_saleem/features/patient_features/mock_data/home_doctor_mock_service.dart'
     as _i1067;
-import 'package:akel_saleem/features/patient_features/mock_data/home_mock_service.dart'
-    as _i711;
 import 'package:akel_saleem/features/patient_features/mock_data/medical_prescription_mock_service.dart'
     as _i809;
 import 'package:akel_saleem/features/patient_features/mock_data/mock_doctor_profile_service.dart'
@@ -253,10 +253,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i908.AvailabilityCubit>(
       () => _i908.AvailabilityCubit(gh<_i252.AvailabilityService>()),
     );
-    gh.factory<_i102.HomeService>(
-      () => _i711.HomeMockService(gh<_i850.PatientMockDataSource>()),
-      registerFor: {_mock},
-    );
     gh.factory<_i46.DoctorDetailsService>(
       () => _i46.DoctorDetailsApiService(gh<_i947.DioClient>()),
       registerFor: {_api},
@@ -301,6 +297,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i319.CreateAccountCubit>(
       () => _i319.CreateAccountCubit(gh<_i907.AuthService>()),
+    );
+    gh.factory<_i309.VerifyAccountCubit>(
+      () => _i309.VerifyAccountCubit(gh<_i907.AuthService>()),
     );
     gh.factory<_i254.EditProfileCubit>(
       () => _i254.EditProfileCubit(gh<_i907.AuthService>()),

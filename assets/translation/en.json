@@ -317,5 +317,12 @@
   "whatsapp": "WhatsApp",
   "faqHowToBookQ": "How do I book an appointment with a doctor?",
   "faqHowToBookA": "You can search for a doctor on the Doctors page, choose a suitable slot, and pay online or in cash upon attendance.",
-  "seeAll": "See All"
+  "seeAll": "See All",
+  "enterMobile": "Enter mobile number",
+  "birthDate": "Birth Date",
+  "selectBirthDate": "Select birth date",
+  "confirmPassword": "Confirm Password",
+  "enterConfirmPassword": "Re-enter password",
+  "passwordMinLength": "Password must be at least 6 characters",
+  "passwordNotMatch": "Passwords do not match"
 }

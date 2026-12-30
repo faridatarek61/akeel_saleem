@@ -14,6 +14,11 @@ class AuthParameter {
   final String? confirmPassword;
   final String? gender;
   final String? phone;
+  final String? countryCode;
+  final String? mobile;
+  final String? birthDate;
+  final bool? termsAccepted;
+  final String? verificationCode;
 
   final String? yearsOfExperience;
   final String? licenseNumber;
@@ -41,6 +46,11 @@ class AuthParameter {
     this.confirmPassword,
     this.gender,
     this.phone,
+    this.countryCode,
+    this.mobile,
+    this.birthDate,
+    this.termsAccepted,
+    this.verificationCode,
     this.yearsOfExperience,
     this.licenseNumber,
     this.specialization,
@@ -57,7 +67,7 @@ class AuthParameter {
   Map<String, dynamic> toMap() => {
     if (username != null) 'username': username,
     if (password != null) 'password': password,
-    if (fcmId != null && fcmId!.isNotEmpty) 'fcm_id': fcmId,
+    if (fcmId != null) 'fcm_id': fcmId,
     if (name != null) 'name': name,
     if (email != null) 'email': email,
     if (currentPassword != null) 'current_password': currentPassword,
@@ -66,6 +76,11 @@ class AuthParameter {
     if (code != null) 'code': code,
     if (gender != null) 'gender': gender,
     if (phone != null) 'phone': phone,
+    if (countryCode != null) 'country_code': countryCode,
+    if (mobile != null) 'mobile': mobile,
+    if (birthDate != null) 'birth_date': birthDate,
+    if (termsAccepted != null) 'terms_accepted': termsAccepted,
+    if (verificationCode != null) 'verification_code': verificationCode,
     if (yearsOfExperience != null) 'years_of_experience': yearsOfExperience,
     if (licenseNumber != null) 'license_number': licenseNumber,
     if (specialization != null) 'specialization': specialization,
@@ -109,6 +124,11 @@ class AuthParameter {
     String? confirmPassword,
     String? gender,
     String? phone,
+    String? countryCode,
+    String? mobile,
+    String? birthDate,
+    bool? termsAccepted,
+    String? verificationCode,
     String? yearsOfExperience,
     String? licenseNumber,
     String? specialization,
@@ -133,6 +153,11 @@ class AuthParameter {
       confirmPassword: confirmPassword ?? this.confirmPassword,
       gender: gender ?? this.gender,
       phone: phone ?? this.phone,
+      countryCode: countryCode ?? this.countryCode,
+      mobile: mobile ?? this.mobile,
+      birthDate: birthDate ?? this.birthDate,
+      termsAccepted: termsAccepted ?? this.termsAccepted,
+      verificationCode: verificationCode ?? this.verificationCode,
       yearsOfExperience: yearsOfExperience ?? this.yearsOfExperience,
       licenseNumber: licenseNumber ?? this.licenseNumber,
       specialization: specialization ?? this.specialization,
@@ -172,17 +197,38 @@ class AuthParameter {
   );
 
   const AuthParameter.createAccount({
-    required String email,
-    required String newPassword,
     required String name,
+    required String email,
+    required String countryCode,
+    required String mobile,
     required String gender,
-    required String phone,
+    required String birthDate,
+    required String password,
+    required String passwordConfirmation,
+    required bool termsAccepted,
+    String fcmId = '',
   }) : this._(
-    email: email,
     name: name,
-    newPassword: newPassword,
+    email: email,
+    countryCode: countryCode,
+    mobile: mobile,
     gender: gender,
-    phone: phone,
+    birthDate: birthDate,
+    password: password,
+    confirmPassword: passwordConfirmation,
+    termsAccepted: termsAccepted,
+    fcmId: fcmId,
+  );
+
+
+  const AuthParameter.verifyAccount({
+    required String countryCode,
+    required String mobile,
+    required String verificationCode,
+  }) : this._(
+    countryCode: countryCode,
+    mobile: mobile,
+    verificationCode: verificationCode,
   );
 
   const AuthParameter.editProfile({

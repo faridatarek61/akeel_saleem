@@ -12,6 +12,8 @@ import 'package:injectable/injectable.dart';
 abstract class HomeService {
   Future<Either<Failure, ApiResponse<List<DoctorModel>>>> getTopDoctors();
   Future<Either<Failure, ApiResponse<List<BookingModel>>>> getAppointments();
+  Future<Either<Failure, ApiResponse<List<DoctorModel>>>> getAllDoctors(int page);
+
 }
 
 @Injectable(as: HomeService, env: [AppDataEnv.api])
@@ -24,6 +26,7 @@ class HomeApiService implements HomeService {
       handleFailure(() async {
         final res = await dioClient.getData(
           url: ConstantApi.topDoctors,
+          query: {'sort': 'top_rated'},
         );
         return ApiResponse<List<DoctorModel>>.fromJson(
           res.data,
@@ -32,7 +35,20 @@ class HomeApiService implements HomeService {
               .toList(),
         );
       });
-
+  @override
+  Future<Either<Failure, ApiResponse<List<DoctorModel>>>> getAllDoctors(int page) =>
+      handleFailure(() async {
+        final res = await dioClient.getData(
+          url: ConstantApi.allDoctors,
+          query: {'sort': 'top_rated', 'page': page},
+        );
+        return ApiResponse<List<DoctorModel>>.fromJson(
+          res.data,
+              (json) => (json as List)
+              .map((e) => DoctorModel.fromJson(e as Map<String, dynamic>))
+              .toList(),
+        );
+      });
   @override
   Future<Either<Failure, ApiResponse<List<BookingModel>>>> getAppointments() =>
       handleFailure(() async {

@@ -13,6 +13,8 @@ class CustomTextField extends StatefulWidget {
   final int maxLines;
   final String? Function(String?)? validator;
   final ValueChanged<String>? onChanged;
+  final bool readOnly;
+  final VoidCallback? onTap;
 
   const CustomTextField({
     super.key,
@@ -25,6 +27,8 @@ class CustomTextField extends StatefulWidget {
     this.maxLines = 1,
     this.validator,
     this.onChanged,
+    this.readOnly = false,
+    this.onTap,
   });
 
   @override
@@ -49,6 +53,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
         maxLines: widget.isPassword ? 1 : widget.maxLines,
         validator: widget.validator,
         onChanged: widget.onChanged,
+        readOnly: widget.readOnly,
+        onTap: widget.onTap,
         decoration: _fieldDecoration(
           hint: widget.hint,
           suffixIcon: widget.isPassword

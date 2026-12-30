@@ -7,12 +7,19 @@ class TopDoctorsInitial extends TopDoctorsStates {}
 
 class TopDoctorsLoading extends TopDoctorsStates {}
 
-class TopDoctorsSuccess extends TopDoctorsStates {
-  final List<DoctorModel> doctors;
-  TopDoctorsSuccess(this.doctors);
-}
-
 class TopDoctorsError extends TopDoctorsStates {
   final Failure failure;
   TopDoctorsError(this.failure);
+}
+
+class TopDoctorsSuccess extends TopDoctorsStates {
+  final List<DoctorModel> doctors;
+  final bool hasMore;
+  final bool loadMoreFailed;
+
+  TopDoctorsSuccess(
+      this.doctors, {
+        this.hasMore = false,
+        this.loadMoreFailed = false,
+      });
 }

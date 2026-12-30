@@ -1,16 +1,18 @@
 class ConstantApi {
-  static const String baseUrl ="";
-  static const String login ='';
+  static const String baseUrl ="https://backend.smartvision4p.com/etzan/public/api/v1/";
+  static const String login ='user/auth/login';
   static const String forgetPassword="";
-  static const String checkCode="";
+  static const String checkCodeUser="";
+  static const String verifyAccount="user/auth/activate";
   static const String resetPassword="";
-  static  const String createAccount="";
-  static const String topDoctors="";
+  static  const String createAccount="user/auth/register";
+  static const String topDoctors="user/doctors?search=&specialty_id=&sort=top_rated&page=1";
+  static const String allDoctors='/user/doctors';
   static const String appointments="";
   static const String DoctorAppointments="";
   static const String doctorHome="";
   static const String doctorWorkingHours="";
-  static String doctorDetails(int id) => 'doctors/$id';
+  static String doctorDetails(int id) => 'user/doctors/$id';
   static String booking ="";
   static String bookingDetails(int id) => 'bookings/$id';
   static String cancelBooking(int id) => 'cancelbooking/$id';

@@ -70,7 +70,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                         const SizedBox(height: 12),
                         DoctorPriceTile(price: doctor.sessionPrice),
                         const SizedBox(height: 12),
-                        DoctorAboutCard(about: doctor.about),
+                        DoctorAboutCard(about: doctor.bio),
                         const SizedBox(height: 12),
                         const AppointmentPicker(),
                         const SizedBox(height: 12),

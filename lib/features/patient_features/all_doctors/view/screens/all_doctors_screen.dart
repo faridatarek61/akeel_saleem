@@ -24,7 +24,11 @@ class AllDoctorsScreen extends StatelessWidget {
         backgroundColor: ColorManager.primary,
         elevation: 0,
         centerTitle: true,
-        title: Text(context.tr('allDoctors'), style: AppTextStyles.font16W700black1A(color: ColorManager.whiteFF,fontSize: 18)),
+        title: Text(
+          context.tr('allDoctors'),
+          style: AppTextStyles.font16W700black1A(
+              color: ColorManager.whiteFF, fontSize: 18),
+        ),
       ),
       child: BlocBuilder<TopDoctorsCubit, TopDoctorsStates>(
         builder: (context, state) {
@@ -35,7 +39,7 @@ class AllDoctorsScreen extends StatelessWidget {
           if (state is TopDoctorsError) {
             return FailureView(
               failure: state.failure,
-              onRetry: () => context.read<TopDoctorsCubit>().getTopDoctors(),
+              onRetry: () => context.read<TopDoctorsCubit>().getAllDoctors(),
             );
           }
 
@@ -44,25 +48,48 @@ class AllDoctorsScreen extends StatelessWidget {
               return Center(child: Text(context.tr('noDoctors')));
             }
 
-            return ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16,vertical: 25),
-              itemCount: state.doctors.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 15),
-              itemBuilder: (context, index) {
-                final doctor = state.doctors[index];
-                return  DoctorCard(
-                  onTap: () => Navigator.pushNamed(
-                    context,
-                    AppRoutes.DoctorDetailsScreen,
-                    arguments: doctor.id,
-                  ),
-                  name: doctor.name,
-                  specialty: doctor.specialty,
-                  price: doctor.sessionPrice.toStringAsFixed(0),
-                  rating: doctor.rating,
-                  image: doctor.image,
-                );
+            return NotificationListener<ScrollNotification>(
+              onNotification: (notification) {
+                if (notification.metrics.extentAfter < 200 &&
+                    !state.loadMoreFailed) {
+                  context.read<TopDoctorsCubit>().getAllDoctors();
+                }
+                return false;
               },
+              child: ListView.separated(
+                padding:
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 25),
+                itemCount: state.doctors.length + (state.hasMore ? 1 : 0),
+                separatorBuilder: (_, __) => const SizedBox(height: 15),
+                itemBuilder: (context, index) {
+                  if (index == state.doctors.length) {
+                    return Center(
+                      child: state.loadMoreFailed
+                          ? TextButton(
+                        onPressed: () => context
+                            .read<TopDoctorsCubit>()
+                            .getAllDoctors(),
+                        child: Text(context.tr('retry')),
+                      )
+                          : const CircularProgressIndicator(),
+                    );
+                  }
+
+                  final doctor = state.doctors[index];
+                  return DoctorCard(
+                    onTap: () => Navigator.pushNamed(
+                      context,
+                      AppRoutes.DoctorDetailsScreen,
+                      arguments: doctor.id,
+                    ),
+                    name: doctor.name,
+                    specialty: doctor.specialty,
+                    price: doctor.sessionPrice.toStringAsFixed(0),
+                    rating: doctor.rating,
+                    image: doctor.image,
+                  );
+                },
+              ),
             );
           }
 

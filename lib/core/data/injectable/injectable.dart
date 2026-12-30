@@ -13,7 +13,7 @@ abstract final class AppDataEnv {
   static const String mock = 'mock';
   static const String api = 'api';
 
-  static const String current = mock;
+  static const String current = api;
 }
 
 @InjectableInit()

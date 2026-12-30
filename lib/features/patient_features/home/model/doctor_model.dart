@@ -6,7 +6,7 @@ class DoctorModel {
   final String name;
   final String specialty;
   final String image;
-  final String about;
+  final String bio;
   final double rating;
   final int reviewsCount;
   final double sessionPrice;
@@ -20,7 +20,7 @@ class DoctorModel {
     required this.name,
     required this.specialty,
     required this.image,
-    required this.about,
+    required this.bio,
     required this.rating,
     required this.reviewsCount,
     required this.sessionPrice,
@@ -31,17 +31,23 @@ class DoctorModel {
   });
 
   factory DoctorModel.fromJson(Map<String, dynamic> json) {
+    final rawSpecialty = json['specialty'];
+    final specialtyTitle = rawSpecialty is Map
+        ? rawSpecialty['title']?.toString() ?? ''
+        : rawSpecialty?.toString() ?? '';
+
     return DoctorModel(
       id: int.tryParse('${json['id']}') ?? 0,
-      name: json['name'] ?? '',
-      specialty: json['specialty'] ?? '',
-      image: json['image'] ?? '',
-      about: json['about'] ?? '',
+      name: json['name']?.toString() ?? '',
+      specialty: specialtyTitle,
+      image: (json['photo'] ?? json['image'])?.toString() ?? '',
+      bio: json['bio']?.toString() ?? '',
       rating: double.tryParse('${json['rating']}') ?? 0,
       reviewsCount: int.tryParse('${json['reviews_count']}') ?? 0,
-      sessionPrice: double.tryParse('${json['session_price']}') ?? 0,
+      sessionPrice:
+          double.tryParse('${json['price'] ?? json['session_price']}') ?? 0,
       isAvailable: json['is_available'] == true || json['is_available'] == 1,
-      clinicLocation: json['clinic_location'] ?? '',
+      clinicLocation: json['clinic_location']?.toString() ?? '',
       slots: (json['slots'] as List? ?? [])
           .map((e) => AppointmentModel.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -56,7 +62,7 @@ class DoctorModel {
     'name': name,
     'specialty': specialty,
     'image': image,
-    'about': about,
+    'bio': bio,
     'rating': rating,
     'reviews_count': reviewsCount,
     'session_price': sessionPrice,

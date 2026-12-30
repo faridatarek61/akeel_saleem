@@ -119,8 +119,8 @@ class AuthMockService implements AuthService {
     final user = _data.register(
       name: parameterData.name ?? '',
       email: parameterData.email ?? '',
-      password: parameterData.newPassword ?? '',
-      phone: parameterData.phone ?? '',
+      password: parameterData.password ?? parameterData.newPassword ?? '',
+      phone: parameterData.mobile ?? parameterData.phone ?? '',
     );
 
     return Right(
@@ -178,5 +178,12 @@ class AuthMockService implements AuthService {
         data: true,
       ),
     );
+  }
+
+
+  @override
+  Future<Either<Failure, ApiResponse<dynamic>>> verifyAccount(AuthParameter parameterData) {
+    // TODO: implement verifyAccount
+    throw UnimplementedError();
   }
 }

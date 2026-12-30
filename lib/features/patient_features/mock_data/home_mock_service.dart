@@ -8,7 +8,7 @@ import 'package:akel_saleem/features/patient_features/mock_data/patient_mock_dat
 import 'package:either_dart/either.dart';
 import 'package:injectable/injectable.dart';
 
-@Injectable(as: HomeService, env: [AppDataEnv.mock])
+/*@Injectable(as: HomeService, env: [AppDataEnv.mock])
 class HomeMockService implements HomeService {
   final PatientMockDataSource _data;
   HomeMockService(this._data);
@@ -38,4 +38,4 @@ class HomeMockService implements HomeService {
       ),
     );
   }
-}
+}*/
